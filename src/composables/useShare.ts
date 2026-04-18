@@ -16,7 +16,7 @@ function createShareText(result: QuizResult) {
     ? t(`result.rarityTiers.${rarityMeta.tier}`, undefined, rarityMeta.tier)
     : '--'
   const displayProbability = formatCharacterProbability(result.matchProbability)
-  const siteUrl = 'https://acgti.tianxingleo.top'
+  const siteUrl = 'https://yyti.tianxingleo.top'
 
   return [
     t('app.common.shareCode', { code: result.code }),
@@ -68,7 +68,7 @@ export function useShare() {
 
       const link = document.createElement('a')
       link.href = dataUrl
-      link.download = `acgti-${result.archetype.id}.png`
+      link.download = `yyti-${result.archetype.id}.png`
       link.click()
       feedback.value = t('app.common.exportSuccess')
     } catch {

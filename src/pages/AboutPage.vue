@@ -38,7 +38,9 @@
 </template>
 
 <style scoped>
-.about-page-container { padding: 100px 20px 60px; max-width: 900px; margin: 0 auto; }
+.about-page-container { min-height: 100vh; background: url('https://www.yysls.cn/pc/gw/20250826111324/img/37_80dd914a.jpg') center/cover no-repeat fixed; padding: 100px 20px 60px; position: relative; }
+.about-page-container::before { content: ''; position: fixed; inset: 0; background: rgba(13,13,13,0.75); z-index: 0; }
+.about-layout { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
 .intro-block { text-align: center; margin-bottom: 60px; }
 .page-title { font-family: var(--display-font); font-size: 2.5rem; color: var(--primary); margin: 0 0 20px; text-shadow: 0 0 30px rgba(201,162,39,0.3); }
 .lead { font-size: 1.1rem; color: var(--text-muted); margin: 0 0 16px; line-height: 1.8; }

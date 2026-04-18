@@ -159,8 +159,9 @@ function submitQuiz() {
 </template>
 
 <style scoped>
-.quiz-page { min-height: 100vh; background: var(--bg); color: var(--text); }
-.quiz-main { max-width: 760px; margin: 0 auto; padding: 34px 16px 80px; }
+.quiz-page { min-height: 100vh; background: url('https://www.yysls.cn/pc/gw/20250826111324/img/37_80dd914a.jpg') center/cover no-repeat fixed; color: var(--text); position: relative; }
+.quiz-page::before { content: ''; position: fixed; inset: 0; background: rgba(13,13,13,0.75); z-index: 0; }
+.quiz-main { max-width: 760px; margin: 0 auto; padding: 34px 16px 80px; position: relative; z-index: 1; }
 .quiz-intro { text-align: center; margin-bottom: 36px; }
 .quiz-intro h1 { font-size: clamp(26px, 5vw, 40px); color: #c9a227; margin: 0 0 10px; font-family: var(--display-font); text-shadow: 0 0 20px rgba(201,162,39,0.3); }
 .quiz-intro p { font-size: 15px; color: #a89f94; margin: 0; }

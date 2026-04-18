@@ -36,7 +36,7 @@ export const messages = {
           authorSocial: '作者社交媒体',
         },
         links: {
-          startQuiz: '开始 ACGTI 测试',
+          startQuiz: '开始 YYTI 测试',
           latestResult: '查看最近结果',
           types: '16 型人格说明',
           characters: '所有结果角色',
@@ -72,7 +72,7 @@ export const messages = {
       language: {
         label: '语言',
       },
-      common: { sponsored: '赞助内容', unknownCharacter: '未知角色', unknownSeries: '未知作品', shareCode: '我在 ACGTI 命中的角色代码是 {code}', shareCharacter: '命中角色：{name}（{series}）', shareUnknown: '命中角色：未知角色', shareRarity: '稀有评级：{tier}（第 {rank}/{total} 名）', shareProbability: '理论命中率：{prob}%', shareProbabilityDesc: '该概率是随机答卷基线下的角色命中率，用于说明统计分布，不再直接等同于展示稀有度。', shareArchetype: '对应原型：{name}', shareRole: '剧情位置：{role}', shareFooterProject: '项目地址：https://github.com/tianxingleo/ACGTI', shareFooterStar: '如果觉得有趣，欢迎在 GitHub 给我们点个 Star ⭐', shareFooterCta: '来测测你的二次元角色代码 → {url}', exportSuccess: '海报已导出为 PNG。', exportFail: '导出失败，请稍后重试。', copySuccess: '分享文案已复制。', copyFail: '复制失败，请手动截图。' },
+      common: { sponsored: '赞助内容', unknownCharacter: '未知角色', unknownSeries: '未知作品', shareCode: '我在 YYTI 命中的角色代码是 {code}', shareCharacter: '命中角色：{name}（{series}）', shareUnknown: '命中角色：未知角色', shareRarity: '稀有评级：{tier}（第 {rank}/{total} 名）', shareProbability: '理论命中率：{prob}%', shareProbabilityDesc: '该概率是随机答卷基线下的角色命中率，用于说明统计分布，不再直接等同于展示稀有度。', shareArchetype: '对应原型：{name}', shareRole: '剧情位置：{role}', shareFooterProject: '项目地址：https://github.com/tianxingleo/YYTI', shareFooterStar: '如果觉得有趣，欢迎在 GitHub 给我们点个 Star ⭐', shareFooterCta: '来测测你的二次元角色代码 → {url}', exportSuccess: '海报已导出为 PNG。', exportFail: '导出失败，请稍后重试。', copySuccess: '分享文案已复制。', copyFail: '复制失败，请手动截图。' },
     },
     home: {
       updateBadge: {
@@ -83,7 +83,7 @@ export const messages = {
         dismiss: '关闭更新公告',
       },
       heroTitle: '"终于有人把你看懂了。"',
-      heroSubtitle: 'ACGTI 取自 MBTI，是一个专为泛二次元受众打造的角色原型测试。只要做几道情境题，就能测出你在二次元世界里的专属角色代码、四维面板，外加一份详细的本命角色解析。',
+      heroSubtitle: 'YYTI 取自 MBTI，是一个专为泛二次元受众打造的角色原型测试。只要做几道情境题，就能测出你在二次元世界里的专属角色代码、四维面板，外加一份详细的本命角色解析。',
       start: '开始测试 / 重新测试 →',
       starProject: '去给项目 Star',
       relayTitle: '如果你觉得这个测试有点意思',
@@ -93,7 +93,7 @@ export const messages = {
       relayFeedback: '测试链接已复制，去发给朋友看看。',
       privacyTitle: '说明',
       privacyCopy: '测试记录仅保存在当前浏览器，本网站不会上传你的答题数据。',
-      privacyLinkLabel: '欢迎试玩 ACGTI 二创“ARKTI”',
+      privacyLinkLabel: '欢迎试玩 YYTI 二创“ARKTI”',
       stats: [
         { value: '500W+', label: '访问量（截止至2026.4.15）', color: '#4899a3' },
         { value: '16', label: 'MBTI 类型', color: '#e5b540' },
@@ -103,7 +103,7 @@ export const messages = {
       socialProof: {
         tag: 'Featured By',
         title: '超过 141 万人访问，并被永雏塔菲直播游玩',
-        copy: 'ACGTI 已累计获得超过 141 万访问人数、500 万访问量，也曾出现在永雏塔菲的直播内容中。',
+        copy: 'YYTI 已累计获得超过 141 万访问人数、500 万访问量，也曾出现在永雏塔菲的直播内容中。',
         pillA: '141W+ 访问人数',
         pillB: '永雏塔菲直播游玩',
         button: '观看直播录播',
@@ -128,7 +128,7 @@ export const messages = {
         '我原本只想随便测测，没想到结论和我现实状态高度一致。',
       ],
       ossTitle: '开源且持续进化',
-      ossCopy: 'ACGTI 是一个由社区驱动的开源项目。如果你喜欢这种二次元风格的人格测试，欢迎在 GitHub 上为我们点亮 Star (⭐)。',
+      ossCopy: 'YYTI 是一个由社区驱动的开源项目。如果你喜欢这种二次元风格的人格测试，欢迎在 GitHub 上为我们点亮 Star (⭐)。',
       ossButton: '去 GitHub 点赞支持',
       ossHint: '如果你希望新增角色，或对题目和现有角色有改进意见，也欢迎直接提',
       ossIssue: 'Issue',
@@ -141,7 +141,7 @@ export const messages = {
       lead: `一共 ${QUESTION_COUNT} 道题，做完就能解锁你的隐藏面板：除了经典的 MBTI 四维属性，还会为你直接生成最贴脸的专属二次元角色代码和原型报告。`,
       start: '直接开始',
       relayTitle: '测之前，也可以先帮我们扩散一下',
-      relayCopy: '如果你身边也有喜欢 MBTI、角色分析或二次元人格测试的人，可以先把链接转发出去。你的每一次转发，都会帮 ACGTI 找到更合适的受众。',
+      relayCopy: '如果你身边也有喜欢 MBTI、角色分析或二次元人格测试的人，可以先把链接转发出去。你的每一次转发，都会帮 YYTI 找到更合适的受众。',
       relayButton: '复制测试链接',
       privacyTitle: '说明',
       privacyCopy: '测试答案和最近结果仅缓存在当前浏览器本地，不会上传到服务器。',
@@ -310,15 +310,15 @@ export const messages = {
     characters: {
       eyebrow: '角色图鉴',
       title: '所有测试结果角色',
-      lead: '你可以浏览 ACGTI 目前收录的所有二次元角色。他们各自代表了独特的 MBTI 性格模型。',
+      lead: '你可以浏览 YYTI 目前收录的所有二次元角色。他们各自代表了独特的 MBTI 性格模型。',
       stats: '当前已收录 {count} 位角色',
       latest: '最新收录',
     },
     about: {
-      eyebrow: '关于 ACGTI',
+      eyebrow: '关于 YYTI',
       title: '以 MBTI 为骨架，用二次元角色代码给你一个好玩的人格标签。',
-      leadA: 'ACGTI（ACG Type Indicator）是一个以 MBTI 为基础的二次元角色原型测试站点。通过回答情境式问题，获得唯一命中的角色代码、维度倾向比例，以及对应的二次元角色原型解析。当前版本为纯静态前端，部署在 Cloudflare Pages 上。',
-      leadB: '项目完全开源，代码仓库：GitHub - tianxingleo/ACGTI。欢迎 Star、欢迎 Fork、欢迎 Issue、欢迎 PR。当前项目仍处于早期阶段，题目数量和角色库都还不够丰富。如果你希望新增角色，或对题目设计、现有角色映射与结果文案有改进意见，也非常欢迎参与讨论。',
+      leadA: 'YYTI（ACG Type Indicator）是一个以 MBTI 为基础的二次元角色原型测试站点。通过回答情境式问题，获得唯一命中的角色代码、维度倾向比例，以及对应的二次元角色原型解析。当前版本为纯静态前端，部署在 Cloudflare Pages 上。',
+      leadB: '项目完全开源，代码仓库：GitHub - tianxingleo/YYTI。欢迎 Star、欢迎 Fork、欢迎 Issue、欢迎 PR。当前项目仍处于早期阶段，题目数量和角色库都还不够丰富。如果你希望新增角色，或对题目设计、现有角色映射与结果文案有改进意见，也非常欢迎参与讨论。',
       star: '去 GitHub 点亮 Star ⭐',
       feedbackIntro: '如果你有角色增补或题目、现有角色方面的修改建议，也欢迎直接提',
       issue: 'Issue',
@@ -336,7 +336,7 @@ export const messages = {
       ],
     },
     share: {
-      intro: '我在 ACGTI 命中的角色代码是 {code}',
+      intro: '我在 YYTI 命中的角色代码是 {code}',
       character: '命中角色：{character}',
       probability: '匹配概率：{value}%',
       probabilityNote: '该概率指在盲猜做题的情况下，命中该角色的理论出货率（你的稀有度标识）。',
@@ -367,7 +367,7 @@ export const messages = {
       footer: {
         sections: { test: '測試入口', project: '專案內容', reminders: '使用提醒', status: '目前狀態', openSource: '開源社群', friendlyLinks: '友情連結', authorSocial: '作者社群媒體' },
         links: {
-          startQuiz: '開始 ACGTI 測試',
+          startQuiz: '開始 YYTI 測試',
           latestResult: '查看最近結果',
           types: '16 型人格說明',
           characters: '所有結果角色',
@@ -395,7 +395,7 @@ export const messages = {
         socialLinks: { xiaoheihe: '小黑盒', bilibili: '嗶哩嗶哩', xiaohongshu: '小紅書', github: 'GitHub' },
       },
       language: { label: '語言' },
-      common: { sponsored: '贊助內容', unknownCharacter: '未知角色', unknownSeries: '未知作品', shareCode: '我在 ACGTI 命中的角色代碼是 {code}', shareCharacter: '命中角色：{name}（{series}）', shareUnknown: '命中角色：未知角色', shareRarity: '稀有評級：{tier}（第 {rank}/{total} 名）', shareProbability: '理論命中率：{prob}%', shareProbabilityDesc: '該機率是隨機答卷基線下的角色命中率，用來說明統計分布，不再直接等同於展示稀有度。', shareArchetype: '對應原型：{name}', shareRole: '劇情位置：{role}', shareFooterProject: '專案地址：https://github.com/tianxingleo/ACGTI', shareFooterStar: '如果覺得有趣，歡迎在 GitHub 給我們點個 Star ⭐', shareFooterCta: '來測測你的二次元角色代碼 → {url}', exportSuccess: '海報已匯出為 PNG。', exportFail: '匯出失敗，請稍後重試。', copySuccess: '分享文案已複製。', copyFail: '複製失敗，請手動截圖。' },
+      common: { sponsored: '贊助內容', unknownCharacter: '未知角色', unknownSeries: '未知作品', shareCode: '我在 YYTI 命中的角色代碼是 {code}', shareCharacter: '命中角色：{name}（{series}）', shareUnknown: '命中角色：未知角色', shareRarity: '稀有評級：{tier}（第 {rank}/{total} 名）', shareProbability: '理論命中率：{prob}%', shareProbabilityDesc: '該機率是隨機答卷基線下的角色命中率，用來說明統計分布，不再直接等同於展示稀有度。', shareArchetype: '對應原型：{name}', shareRole: '劇情位置：{role}', shareFooterProject: '專案地址：https://github.com/tianxingleo/YYTI', shareFooterStar: '如果覺得有趣，歡迎在 GitHub 給我們點個 Star ⭐', shareFooterCta: '來測測你的二次元角色代碼 → {url}', exportSuccess: '海報已匯出為 PNG。', exportFail: '匯出失敗，請稍後重試。', copySuccess: '分享文案已複製。', copyFail: '複製失敗，請手動截圖。' },
     },
     home: {
       updateBadge: {
@@ -406,7 +406,7 @@ export const messages = {
         dismiss: '關閉更新公告',
       },
       heroTitle: '"終於有人把你看懂了。"',
-      heroSubtitle: 'ACGTI 取自 MBTI，是一個專為泛二次元受眾打造的角色原型測試。只要做幾道情境題，就能測出你在二次元世界裡的專屬角色代碼、四維面板，外加一份詳細的本命角色解析。',
+      heroSubtitle: 'YYTI 取自 MBTI，是一個專為泛二次元受眾打造的角色原型測試。只要做幾道情境題，就能測出你在二次元世界裡的專屬角色代碼、四維面板，外加一份詳細的本命角色解析。',
       start: '開始測試 / 重新測試 →',
       starProject: '去給專案 Star',
       relayTitle: '如果你覺得這個測試有點意思',
@@ -416,7 +416,7 @@ export const messages = {
       relayFeedback: '測試連結已複製，現在就可以轉發出去。',
       privacyTitle: '說明',
       privacyCopy: '測試紀錄僅保存在目前瀏覽器，本網站不會上傳你的作答資料。',
-      privacyLinkLabel: '歡迎試玩 ACGTI 二創「ARKTI」',
+      privacyLinkLabel: '歡迎試玩 YYTI 二創「ARKTI」',
       stats: [
         { value: '500W+', label: '訪問量（截止至2026.4.15）', color: '#4899a3' },
         { value: '16', label: 'MBTI 類型', color: '#e5b540' },
@@ -426,7 +426,7 @@ export const messages = {
       socialProof: {
         tag: 'Featured By',
         title: '累計超過 141 萬人訪問，並曾由永雛塔菲直播遊玩',
-        copy: 'ACGTI 已累計獲得超過 141 萬訪問人數、500 萬訪問量，也曾出現在永雛塔菲的直播內容中。這些真實的傳播記錄，能讓首頁更直接地建立信任感與話題度。',
+        copy: 'YYTI 已累計獲得超過 141 萬訪問人數、500 萬訪問量，也曾出現在永雛塔菲的直播內容中。這些真實的傳播記錄，能讓首頁更直接地建立信任感與話題度。',
         pillA: '141W+ 訪問人數',
         pillB: '永雛塔菲直播遊玩',
         button: '觀看直播錄影',
@@ -451,7 +451,7 @@ export const messages = {
         '我原本只想隨便測測，沒想到結論和我現實狀態高度一致。',
       ],
       ossTitle: '開源且持續進化',
-      ossCopy: 'ACGTI 是一個由社群驅動的開源專案。如果你喜歡這種二次元風格的人格測試，歡迎在 GitHub 上為我們點亮 Star (⭐)。',
+      ossCopy: 'YYTI 是一個由社群驅動的開源專案。如果你喜歡這種二次元風格的人格測試，歡迎在 GitHub 上為我們點亮 Star (⭐)。',
       ossButton: '去 GitHub 點讚支持',
       ossHint: '如果你希望新增角色，或對題目和現有角色有改進意見，也歡迎直接提',
       ossIssue: 'Issue',
@@ -464,7 +464,7 @@ export const messages = {
       lead: `一共 ${QUESTION_COUNT} 道題，做完就能解鎖你的隱藏面板：除了經典的 MBTI 四維屬性，還會為你直接生成最貼臉的專屬二次元角色代碼和原型報告。`,
       start: '直接開始',
       relayTitle: '測之前，也可以先幫我們擴散一下',
-      relayCopy: '如果你身邊也有人喜歡 MBTI、角色分析或二次元人格測試，可以先把連結轉發出去。你的每一次轉發，都會幫 ACGTI 找到更合適的受眾。',
+      relayCopy: '如果你身邊也有人喜歡 MBTI、角色分析或二次元人格測試，可以先把連結轉發出去。你的每一次轉發，都會幫 YYTI 找到更合適的受眾。',
       relayButton: '複製測試連結',
       privacyTitle: '說明',
       privacyCopy: '測試答案和最近結果僅快取在當前本地瀏覽器，不會上傳到伺服器。',
@@ -487,7 +487,7 @@ export const messages = {
       ],
       noticeA: '一共 {count} 道題，做完就能解鎖你的隱藏面板：除了經典的 MBTI 四維屬性，還會為你直接生成最貼臉的專屬二次元角色代碼和原型報告。',
       noticeB: '結果僅保存在目前瀏覽器，不收集信箱、性別等個人資訊。',
-      noticeC: 'ACGTI 為純靜態網站，作答資料只會快取在本地瀏覽器，不會上傳到伺服器。',
+      noticeC: 'YYTI 為純靜態網站，作答資料只會快取在本地瀏覽器，不會上傳到伺服器。',
       missingQuestion: '（題幹缺失）',
       agree: '同意',
       disagree: '不同意',
@@ -639,7 +639,7 @@ export const messages = {
       title: '所有測試結果角色',
       stats: '當前已收錄 {count} 位角色',
       latest: '🎉 最新更新：',
-      lead: '你可以瀏覽 ACGTI 目前收錄的所有二次元角色。他們各自代表了獨特的 MBTI 性格模型。',
+      lead: '你可以瀏覽 YYTI 目前收錄的所有二次元角色。他們各自代表了獨特的 MBTI 性格模型。',
       'hatsune-miku': {
         title: '世界第一的公主殿下（勞務派遣版）',
         tags: ['電子韭菜收割機', '蔥田永動機', '演唱會空氣吉他冠軍', '二次元公務員'],
@@ -942,10 +942,10 @@ export const messages = {
       },
     },
     about: {
-      eyebrow: '關於 ACGTI',
+      eyebrow: '關於 YYTI',
       title: '以 MBTI 為骨架，用二次元角色代碼給你一個好玩的人格標籤。',
-      leadA: 'ACGTI（ACG Type Indicator）是一個以 MBTI 為基礎的二次元角色原型測試站點。透過回答情境式問題，獲得唯一命中的角色代碼、維度傾向比例，以及對應的二次元角色原型解析。當前版本為純靜態前端，部署在 Cloudflare Pages 上。',
-      leadB: '專案完全開源，程式碼倉庫：GitHub - tianxingleo/ACGTI。歡迎 Star、歡迎 Fork、歡迎 Issue、歡迎 PR。當前專案仍處於早期階段，題目數量和角色庫都還不夠豐富。如果你希望新增角色，或對題目設計、現有角色映射與結果文案有改進意見，也非常歡迎參與討論。',
+      leadA: 'YYTI（ACG Type Indicator）是一個以 MBTI 為基礎的二次元角色原型測試站點。透過回答情境式問題，獲得唯一命中的角色代碼、維度傾向比例，以及對應的二次元角色原型解析。當前版本為純靜態前端，部署在 Cloudflare Pages 上。',
+      leadB: '專案完全開源，程式碼倉庫：GitHub - tianxingleo/YYTI。歡迎 Star、歡迎 Fork、歡迎 Issue、歡迎 PR。當前專案仍處於早期階段，題目數量和角色庫都還不夠豐富。如果你希望新增角色，或對題目設計、現有角色映射與結果文案有改進意見，也非常歡迎參與討論。',
       star: '去 GitHub 點亮 Star ⭐',
       feedbackIntro: '如果你有角色增補或題目、現有角色方面的修改建議，也歡迎直接提',
       issue: 'Issue',
@@ -963,7 +963,7 @@ export const messages = {
       ],
     },
     share: {
-      intro: '我在 ACGTI 命中的角色代碼是 {code}',
+      intro: '我在 YYTI 命中的角色代碼是 {code}',
       character: '命中角色：{character}',
       probability: '匹配機率：{value}%',
       probabilityNote: '該機率指在盲猜做題的情況下，命中該角色的理論出貨率（你的稀有度標識）。',
@@ -994,7 +994,7 @@ export const messages = {
       footer: {
         sections: { test: 'Quiz', project: 'Project', reminders: 'Notes', status: 'Status', openSource: 'Open Source', friendlyLinks: 'Links', authorSocial: "Author's Social" },
         links: {
-          startQuiz: 'Start ACGTI',
+          startQuiz: 'Start YYTI',
           latestResult: 'Latest result',
           types: '16 type guide',
           characters: 'All result characters',
@@ -1022,7 +1022,7 @@ export const messages = {
         socialLinks: { xiaoheihe: 'Xiaoheihe', bilibili: 'Bilibili', xiaohongshu: 'Xiaohongshu', github: 'GitHub' },
       },
       language: { label: 'Language' },
-      common: { sponsored: 'Sponsored', unknownCharacter: 'Unknown character', unknownSeries: 'Unknown series', shareCode: 'My ACGTI character code is {code}', shareCharacter: 'Character: {name} ({series})', shareUnknown: 'Character: Unknown', shareRarity: 'Rarity tier: {tier} (#{rank}/{total})', shareProbability: 'Baseline hit rate: {prob}%', shareProbabilityDesc: 'This probability is the character hit rate under the random-answer baseline. It explains the statistical spread rather than serving as the main rarity label.', shareArchetype: 'Archetype: {name}', shareRole: 'Narrative Role: {role}', shareFooterProject: 'GitHub: https://github.com/tianxingleo/ACGTI', shareFooterStar: 'If you had fun, a GitHub Star would really help ⭐', shareFooterCta: 'Find your anime character code → {url}', exportSuccess: 'Poster exported as PNG.', exportFail: 'Export failed, try again.', copySuccess: 'Text copied to clipboard.', copyFail: 'Copy failed, screenshot instead.' },
+      common: { sponsored: 'Sponsored', unknownCharacter: 'Unknown character', unknownSeries: 'Unknown series', shareCode: 'My YYTI character code is {code}', shareCharacter: 'Character: {name} ({series})', shareUnknown: 'Character: Unknown', shareRarity: 'Rarity tier: {tier} (#{rank}/{total})', shareProbability: 'Baseline hit rate: {prob}%', shareProbabilityDesc: 'This probability is the character hit rate under the random-answer baseline. It explains the statistical spread rather than serving as the main rarity label.', shareArchetype: 'Archetype: {name}', shareRole: 'Narrative Role: {role}', shareFooterProject: 'GitHub: https://github.com/tianxingleo/YYTI', shareFooterStar: 'If you had fun, a GitHub Star would really help ⭐', shareFooterCta: 'Find your anime character code → {url}', exportSuccess: 'Poster exported as PNG.', exportFail: 'Export failed, try again.', copySuccess: 'Text copied to clipboard.', copyFail: 'Copy failed, screenshot instead.' },
     },
     home: {
       updateBadge: {
@@ -1043,7 +1043,7 @@ export const messages = {
       relayFeedback: 'Quiz link copied. Send it to someone.',
       privacyTitle: 'Note',
       privacyCopy: 'Your quiz record stays in this browser only and is not uploaded.',
-      privacyLinkLabel: 'Try the ACGTI fan project "ARKTI"',
+      privacyLinkLabel: 'Try the YYTI fan project "ARKTI"',
       stats: [
         { value: '4.5M+', label: 'Visits', color: '#4899a3' },
         { value: '16', label: 'MBTI types', color: '#e5b540' },
@@ -1053,7 +1053,7 @@ export const messages = {
       socialProof: {
         tag: 'Featured By',
         title: 'Over 1.17M visits, and played on stream by Etra-chan Taffy',
-        copy: 'ACGTI has passed 1,170,000 visits and was also featured during a stream by the major virtual streamer Etra-chan Taffy. That kind of organic reach works well as homepage social proof because it signals scale and real audience interest.',
+        copy: 'YYTI has passed 1,170,000 visits and was also featured during a stream by the major virtual streamer Etra-chan Taffy. That kind of organic reach works well as homepage social proof because it signals scale and real audience interest.',
         pillA: '1.32M+ visitors',
         pillB: 'Streamed by Etra-chan Taffy',
         button: 'Watch the stream replay',
@@ -1061,7 +1061,7 @@ export const messages = {
       },
       featureA: {
         title: 'Understand others, and yourself',
-        copy: 'ACGTI keeps the MBTI four-dimension model underneath, then exposes a character code and archetype reading so the result feels concrete and readable.',
+        copy: 'YYTI keeps the MBTI four-dimension model underneath, then exposes a character code and archetype reading so the result feels concrete and readable.',
         button: 'View the 16 types',
         link: 'Read the framework →',
       },
@@ -1078,7 +1078,7 @@ export const messages = {
         'I expected a quick toy test and got a result that matched my real state.',
       ],
       ossTitle: 'Open source and still evolving',
-      ossCopy: 'ACGTI is a community-driven open source project. If this anime-styled personality test lands for you, a GitHub star helps a lot.',
+      ossCopy: 'YYTI is a community-driven open source project. If this anime-styled personality test lands for you, a GitHub star helps a lot.',
       ossButton: 'Support on GitHub',
       ossHint: 'If you want new characters or improvements to the questions and current characters, open an',
       ossIssue: 'issue',
@@ -1091,7 +1091,7 @@ export const messages = {
       lead: `You will answer ${QUESTION_COUNT} five-point questions. The system scores the four MBTI dimensions first, then maps you to one character code, one archetype, and four trait percentages.`,
       start: 'Start now',
       relayTitle: 'You can help spread it before you even start',
-      relayCopy: 'If you know people who enjoy MBTI, character analysis, or anime-flavored personality tests, send them the link first. Every repost helps ACGTI reach the right audience.',
+      relayCopy: 'If you know people who enjoy MBTI, character analysis, or anime-flavored personality tests, send them the link first. Every repost helps YYTI reach the right audience.',
       relayButton: 'Copy quiz link',
       privacyTitle: 'Note',
       privacyCopy: 'Your answers and recent result stay in your current browser only and are not uploaded.',
@@ -1114,7 +1114,7 @@ export const messages = {
       ],
       noticeA: 'This test has {count} questions. It scores the four MBTI dimensions, then maps the result to one character code, one archetype, and four trait ratios.',
       noticeB: 'Your result is stored in this browser only. No email, gender, or other personal data is collected.',
-      noticeC: 'ACGTI is a static site. Quiz data is cached locally in your browser and is not uploaded to any server.',
+      noticeC: 'YYTI is a static site. Quiz data is cached locally in your browser and is not uploaded to any server.',
       missingQuestion: '(Missing prompt)',
       agree: 'Agree',
       disagree: 'Disagree',
@@ -1266,7 +1266,7 @@ export const messages = {
       title: 'All result characters',
       stats: 'Currently {count} characters included',
       latest: '🎉 Latest updates: ',
-      lead: 'Browse every anime-style character currently included in ACGTI. Each one stands for a distinct MBTI-flavored model.',
+      lead: 'Browse every anime-style character currently included in YYTI. Each one stands for a distinct MBTI-flavored model.',
       'hatsune-miku': {
         title: "World's No.1 Princess (Freelance Edition)",
         tags: ['Digital Leek Harvester', 'Leek Field Perpetual Motion Machine', 'Air Guitar World Champion', '2D Civil Servant'],
@@ -1449,10 +1449,10 @@ export const messages = {
       },
     },
     about: {
-      eyebrow: 'About ACGTI',
+      eyebrow: 'About YYTI',
       title: 'MBTI underneath, anime character code on top.',
-      leadA: 'ACGTI, short for ACG Type Indicator, is an anime-flavored personality archetype site built on top of MBTI. You answer situational prompts and receive one character code, dimension percentages, and an archetype explanation.',
-      leadB: 'The project is fully open source at GitHub - tianxingleo/ACGTI. Stars, forks, issues, and PRs are welcome. It is still early, so the question bank and character library both have room to grow. Suggestions for new characters or improvements to questions, current characters, and result copy are especially welcome.',
+      leadA: 'YYTI, short for ACG Type Indicator, is an anime-flavored personality archetype site built on top of MBTI. You answer situational prompts and receive one character code, dimension percentages, and an archetype explanation.',
+      leadB: 'The project is fully open source at GitHub - tianxingleo/YYTI. Stars, forks, issues, and PRs are welcome. It is still early, so the question bank and character library both have room to grow. Suggestions for new characters or improvements to questions, current characters, and result copy are especially welcome.',
       star: 'Star on GitHub ⭐',
       feedbackIntro: 'If you want to suggest more characters or improvements to the questions and current characters, open an',
       issue: 'issue',
@@ -1470,7 +1470,7 @@ export const messages = {
       ],
     },
     share: {
-      intro: 'My ACGTI character code is {code}',
+      intro: 'My YYTI character code is {code}',
       character: 'Matched character: {character}',
       probability: 'Match probability: {value}%',
       probabilityNote: 'This probability means how often the character appears under an equal-random-answer baseline.',
@@ -1501,7 +1501,7 @@ export const messages = {
       footer: {
         sections: { test: 'テスト', project: 'プロジェクト', reminders: '注意事項', status: '現在の状態', openSource: 'オープンソース', friendlyLinks: 'リンク', authorSocial: '作者のSNS' },
         links: {
-          startQuiz: 'ACGTI を始める',
+          startQuiz: 'YYTI を始める',
           latestResult: '最近の結果',
           types: '16 タイプ解説',
           characters: '結果キャラ一覧',
@@ -1529,7 +1529,7 @@ export const messages = {
         socialLinks: { xiaoheihe: 'Xiaoheihe', bilibili: 'Bilibili', xiaohongshu: 'Xiaohongshu', github: 'GitHub' },
       },
       language: { label: '言語' },
-      common: { sponsored: 'スポンサー', unknownCharacter: '不明なキャラ', unknownSeries: '不明な作品', shareCode: '私のACGTIキャラコードは {code}', shareCharacter: '命中キャラ：{name}（{series}）', shareUnknown: '命中キャラ：不明', shareRarity: '希少ランク：{tier}（{rank}/{total}位）', shareProbability: '理論命中率：{prob}%', shareProbabilityDesc: 'この確率はランダム回答ベースラインでのキャラ出現率です。統計分布を示すための値であり、そのまま表示上の希少度ではありません。', shareArchetype: '対応原型：{name}', shareRole: '役割：{role}', shareFooterProject: 'プロジェクト：https://github.com/tianxingleo/ACGTI', shareFooterStar: '楽しめたら GitHub で Star をお願いします ⭐', shareFooterCta: 'あなたの二次元キャラコードを診断 → {url}', exportSuccess: 'ポスターをPNGとしてエクスポートしました', exportFail: 'エクスポートに失敗しました', copySuccess: 'テキストをコピーしました', copyFail: 'コピーに失敗しました' },
+      common: { sponsored: 'スポンサー', unknownCharacter: '不明なキャラ', unknownSeries: '不明な作品', shareCode: '私のYYTIキャラコードは {code}', shareCharacter: '命中キャラ：{name}（{series}）', shareUnknown: '命中キャラ：不明', shareRarity: '希少ランク：{tier}（{rank}/{total}位）', shareProbability: '理論命中率：{prob}%', shareProbabilityDesc: 'この確率はランダム回答ベースラインでのキャラ出現率です。統計分布を示すための値であり、そのまま表示上の希少度ではありません。', shareArchetype: '対応原型：{name}', shareRole: '役割：{role}', shareFooterProject: 'プロジェクト：https://github.com/tianxingleo/YYTI', shareFooterStar: '楽しめたら GitHub で Star をお願いします ⭐', shareFooterCta: 'あなたの二次元キャラコードを診断 → {url}', exportSuccess: 'ポスターをPNGとしてエクスポートしました', exportFail: 'エクスポートに失敗しました', copySuccess: 'テキストをコピーしました', copyFail: 'コピーに失敗しました' },
     },
     home: {
       updateBadge: {
@@ -1550,7 +1550,7 @@ export const messages = {
       relayFeedback: '診断リンクをコピーしました。すぐ共有できます。',
       privacyTitle: '補足',
       privacyCopy: '回答記録はこのブラウザ内にのみ保存され、アップロードされません。',
-      privacyLinkLabel: 'ACGTI二次創作「ARKTI」もぜひお試しください',
+      privacyLinkLabel: 'YYTI二次創作「ARKTI」もぜひお試しください',
       stats: [
         { value: '500万+', label: '累計アクセス', color: '#4899a3' },
         { value: '16', label: 'MBTI タイプ', color: '#e5b540' },
@@ -1560,7 +1560,7 @@ export const messages = {
       socialProof: {
         tag: 'Featured By',
         title: '累計 141 万人超が訪問し、さらに永雏塔菲の配信でもプレイ',
-        copy: 'ACGTI は累計 141 万人を超える訪問者と 500 万回のアクセスを獲得し、永雏塔菲の配信内でも取り上げられました。ホームでこの実績を見せることで、初見ユーザーにも規模感と話題性がすぐ伝わります。',
+        copy: 'YYTI は累計 141 万人を超える訪問者と 500 万回のアクセスを獲得し、永雏塔菲の配信内でも取り上げられました。ホームでこの実績を見せることで、初見ユーザーにも規模感と話題性がすぐ伝わります。',
         pillA: '141万+ 訪問者',
         pillB: '永雏塔菲が配信でプレイ',
         button: '配信アーカイブを見る',
@@ -1568,7 +1568,7 @@ export const messages = {
       },
       featureA: {
         title: '他人も、自分も、少しわかる',
-        copy: 'ACGTI は MBTI の 4 軸を下層に置きつつ、外向けにはキャラコードと原型解説を見せるので、結果の読み心地を軽く保てます。',
+        copy: 'YYTI は MBTI の 4 軸を下層に置きつつ、外向けにはキャラコードと原型解説を見せるので、結果の読み心地を軽く保てます。',
         button: '16 タイプを見る',
         link: '考え方を読む →',
       },
@@ -1585,7 +1585,7 @@ export const messages = {
         '軽い気持ちでやったのに、今の自分にかなり近かった。',
       ],
       ossTitle: 'オープンソースで進化中',
-      ossCopy: 'ACGTI はコミュニティ主導のオープンソースです。こういう二次元風の性格テストが刺さったなら、GitHub の Star が一番効きます。',
+      ossCopy: 'YYTI はコミュニティ主導のオープンソースです。こういう二次元風の性格テストが刺さったなら、GitHub の Star が一番効きます。',
       ossButton: 'GitHub で応援する',
       ossHint: '追加してほしいキャラや、問題文・既存キャラの改善案があれば、',
       ossIssue: 'Issue',
@@ -1598,7 +1598,7 @@ export const messages = {
       lead: `${QUESTION_COUNT} 問の 5 段階質問に答えると、まず MBTI の 4 軸を計算し、その後 1 つのキャラコード、1 つの原型、各軸の比率に変換されます。`,
       start: 'すぐ始める',
       relayTitle: '始める前に、先に広めても大丈夫です',
-      relayCopy: 'MBTI やキャラ分析、二次元っぽい性格テストが好きそうな人がいるなら、先にリンクを送ってください。共有が増えるほど ACGTI は合う人に届きます。',
+      relayCopy: 'MBTI やキャラ分析、二次元っぽい性格テストが好きそうな人がいるなら、先にリンクを送ってください。共有が増えるほど YYTI は合う人に届きます。',
       relayButton: '診断リンクをコピー',
       privacyTitle: '補足',
       privacyCopy: '回答内容と最近の結果はこのブラウザ内にのみ保存され、サーバーへ送信されません。',
@@ -1621,7 +1621,7 @@ export const messages = {
       ],
       noticeA: 'このテストは {count} 問です。MBTI の 4 軸を計算し、その後 1 つのキャラコード、原型、各軸の比率に変換します。',
       noticeB: '結果はこのブラウザにのみ保存されます。メールや性別などの個人情報は収集しません。',
-      noticeC: 'ACGTI は静的サイトであり、回答データはブラウザ内にのみ保存され、サーバーへは送信されません。',
+      noticeC: 'YYTI は静的サイトであり、回答データはブラウザ内にのみ保存され、サーバーへは送信されません。',
       missingQuestion: '（設問なし）',
         agree: '同意する',
         disagree: '反対する',
@@ -1773,7 +1773,7 @@ export const messages = {
       title: 'すべての結果キャラ',
       stats: '現在 {count} 人のキャラを収録',
       latest: '🎉 最新の更新：',
-      lead: 'ACGTI に収録されているキャラを一覧で見られます。各キャラは MBTI ベースの別々のモデルを表しています。',
+      lead: 'YYTI に収録されているキャラを一覧で見られます。各キャラは MBTI ベースの別々のモデルを表しています。',
       'hatsune-miku': {
         title: '世界一のプリンセス殿下（業務委託版）',
         tags: ['電子ネギ刈り取り機', 'ネギ畑の永久機関', 'コンサート空中ギター世界王者', '二次元の公務員'],
@@ -1956,10 +1956,10 @@ export const messages = {
       },
     },
     about: {
-      eyebrow: 'ACGTI について',
+      eyebrow: 'YYTI について',
       title: '骨組みは MBTI、見せ方は二次元キャラコード。',
-      leadA: 'ACGTI は ACG Type Indicator の略で、MBTI を土台にした二次元キャラ原型テストです。状況質問に答えると、1 つのキャラコード、軸の比率、原型解説が返ってきます。',
-      leadB: 'プロジェクトは GitHub - tianxingleo/ACGTI で完全公開されています。Star、Fork、Issue、PR を歓迎します。まだ初期段階なので、問題数もキャラ数も今後拡張できます。追加してほしいキャラや、問題文・既存キャラ対応・結果文案の改善案も歓迎です。',
+      leadA: 'YYTI は ACG Type Indicator の略で、MBTI を土台にした二次元キャラ原型テストです。状況質問に答えると、1 つのキャラコード、軸の比率、原型解説が返ってきます。',
+      leadB: 'プロジェクトは GitHub - tianxingleo/YYTI で完全公開されています。Star、Fork、Issue、PR を歓迎します。まだ初期段階なので、問題数もキャラ数も今後拡張できます。追加してほしいキャラや、問題文・既存キャラ対応・結果文案の改善案も歓迎です。',
       star: 'GitHub で Star ⭐',
       feedbackIntro: 'キャラ追加案や、問題文・既存キャラまわりの改善案があれば、',
       issue: 'Issue',
@@ -1977,7 +1977,7 @@ export const messages = {
       ],
     },
     share: {
-      intro: 'ACGTI で当たったキャラコードは {code}',
+      intro: 'YYTI で当たったキャラコードは {code}',
       character: '命中キャラ: {character}',
       probability: '一致確率: {value}%',
       probabilityNote: 'この確率は、等確率ランダム回答モデルにおける全体での命中率を示します。',

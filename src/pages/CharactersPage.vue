@@ -124,7 +124,19 @@ const localizedStatsText = computed(() => {
 <style scoped>
 .page-stack--narrow {
   gap: 1rem;
+  min-height: 100vh;
+  background: url('https://www.yysls.cn/pc/gw/20250826111324/img/37_80dd914a.jpg') center/cover no-repeat fixed;
+  padding: 88px 20px 60px;
+  position: relative;
 }
+.page-stack--narrow::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(13,13,13,0.75);
+  z-index: 0;
+}
+.page-stack--narrow > * { position: relative; z-index: 1; }
 
 .stats-panel {
   margin-top: 0.5rem;

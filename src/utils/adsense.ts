@@ -5,7 +5,7 @@ declare global {
 }
 
 const ADSENSE_CLIENT = String(import.meta.env.VITE_ADSENSE_CLIENT ?? 'ca-pub-1224030144383381').trim()
-const ADSENSE_SCRIPT_ID = 'acgti-adsense-script'
+const ADSENSE_SCRIPT_ID = 'yyti-adsense-script'
 
 export function getAdsenseClient() {
   return ADSENSE_CLIENT

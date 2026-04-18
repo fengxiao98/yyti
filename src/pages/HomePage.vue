@@ -70,8 +70,8 @@
 </template>
 
 <style scoped>
-.home { background: var(--bg); color: var(--text); min-height: 100vh; }
-.hero { position: relative; padding: 8rem 0 6rem; text-align: center; background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%); }
+.home { background: url('https://www.yysls.cn/pc/gw/20250826111324/img/37_80dd914a.jpg') center/cover no-repeat fixed; color: var(--text); min-height: 100vh; }
+.hero { position: relative; padding: 8rem 0 6rem; text-align: center; background: linear-gradient(180deg, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.95) 100%); }
 .hero-inner { position: relative; z-index: 2; }
 .hero-title { font-family: var(--display-font); font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; color: var(--primary); margin: 0 0 1.5rem; text-shadow: 0 0 40px rgba(201,162,39,0.3); letter-spacing: 0.1em; }
 .hero-subtitle { font-size: clamp(1rem, 2.5vw, 1.3rem); color: var(--text-muted); margin: 0 0 2.5rem; line-height: 1.8; }
@@ -84,7 +84,7 @@
 .stat-item { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 2rem 1rem; }
 .stat-value { margin: 0; font-size: 2.5rem; font-weight: 700; color: var(--primary); }
 .stat-label { margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--text-muted); }
-.types-preview { padding: 5rem 0; }
+.types-preview { padding: 5rem 0; background: rgba(13,13,13,0.7); backdrop-filter: blur(4px); }
 .section-title { font-family: var(--display-font); font-size: 2rem; color: var(--primary); margin: 0 0 0.75rem; text-align: center; text-shadow: 0 0 30px rgba(201,162,39,0.2); }
 .section-subtitle { color: var(--text-muted); text-align: center; margin: 0 0 3rem; }
 .types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }

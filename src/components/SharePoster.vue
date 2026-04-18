@@ -238,12 +238,12 @@ const raritySummaryLabel = computed(() => {
 
           <div class="share-poster__footer">
             <div class="footer-left">
-              <div class="footer-logo">ACGTI</div>
+              <div class="footer-logo">YYTI</div>
               <div class="footer-desc">{{ t('result.testNote', undefined, '你的社交白皮书') }}</div>
             </div>
             <div class="footer-links">
-              <span class="footer-link-item">github.com/tianxingleo/ACGTI</span>
-              <span class="footer-link-item">acgti.tianxingleo.top</span>
+              <span class="footer-link-item">github.com/tianxingleo/YYTI</span>
+              <span class="footer-link-item">yyti.tianxingleo.top</span>
             </div>
           </div>
         </div>
