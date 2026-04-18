@@ -7,8 +7,6 @@ import AppIcon from '../components/AppIcon.vue'
 import { useQuiz } from '../composables/useQuiz'
 import { useI18n } from '../i18n'
 import { getHiddenCharacterNote, getHiddenCharacterTags, getHiddenCharacterTitle, getLocalizedCharacterName, getLocalizedCharacterSeries, isHiddenCharacter } from '../i18n/characters'
-import { getCharacterRarityMeta } from '../utils/characterRarity'
-import { formatCharacterProbability } from '../utils/characterProbability'
 import { normalizeMbtiCode } from '../utils/quizEngine'
 
 // MBTI 娱乐化名称和emoji映射
@@ -120,119 +118,7 @@ const displayFunnyData = computed(() => {
   const code = displayCode.value
   return FUNNY_MBTI_DATA[code] ?? { name: code, emoji: '🎭', desc: '' }
 })
-const displayProbability = computed(() => formatCharacterProbability(result.value?.matchProbability ?? 0))
 const resultThemeColor = computed(() => primaryCharacter.value?.accent ?? result.value?.archetype.accent ?? '#e2ad3b')
-function hexToRgb(hex: string) {
-  const normalized = hex.replace('#', '')
-  const full = normalized.length === 3
-    ? normalized.split('').map((char) => char + char).join('')
-    : normalized
-
-  return {
-    r: parseInt(full.substring(0, 2), 16),
-    g: parseInt(full.substring(2, 4), 16),
-    b: parseInt(full.substring(4, 6), 16),
-  }
-}
-
-function mixRgb(base: { r: number; g: number; b: number }, target: { r: number; g: number; b: number }, weight: number) {
-  const ratio = Math.max(0, Math.min(1, weight))
-  return {
-    r: Math.round(base.r * (1 - ratio) + target.r * ratio),
-    g: Math.round(base.g * (1 - ratio) + target.g * ratio),
-    b: Math.round(base.b * (1 - ratio) + target.b * ratio),
-  }
-}
-
-function toRgbString(color: { r: number; g: number; b: number }, alpha?: number) {
-  if (alpha === undefined) {
-    return `rgb(${color.r}, ${color.g}, ${color.b})`
-  }
-
-  return `rgba(${color.r}, ${color.g}, ${color.b}, ${alpha})`
-}
-
-const rarityMeta = computed(() => getCharacterRarityMeta(primaryCharacter.value?.id))
-const rarityTierLabel = computed(() => {
-  const tier = rarityMeta.value?.tier
-  return tier
-    ? t(`result.rarityTiers.${tier}`, undefined, tier)
-    : '--'
-})
-const rarityTierStyle = computed(() => {
-  const base = hexToRgb(resultThemeColor.value)
-  const white = { r: 255, g: 255, b: 255 }
-  const dark = { r: 47, g: 58, b: 69 }
-
-  switch (rarityMeta.value?.tier) {
-    case 'ur': {
-      const text = mixRgb(base, dark, 0.22)
-      return {
-        color: toRgbString(text),
-        background: toRgbString(base, 0.28),
-        borderColor: toRgbString(base, 0.5),
-        boxShadow: `0 8px 18px ${toRgbString(base, 0.18)}`,
-      }
-    }
-    case 'ssr': {
-      const text = mixRgb(base, dark, 0.3)
-      return {
-        color: toRgbString(text),
-        background: toRgbString(base, 0.18),
-        borderColor: toRgbString(base, 0.34),
-        boxShadow: `0 6px 14px ${toRgbString(base, 0.12)}`,
-      }
-    }
-    case 'sr': {
-      const text = mixRgb(base, dark, 0.4)
-      return {
-        color: toRgbString(text),
-        background: toRgbString(base, 0.1),
-        borderColor: toRgbString(base, 0.22),
-        boxShadow: 'none',
-      }
-    }
-    default: {
-      const muted = mixRgb(base, white, 0.72)
-      const text = mixRgb(base, dark, 0.52)
-      return {
-        color: toRgbString(text),
-        background: toRgbString(muted, 0.32),
-        borderColor: toRgbString(base, 0.16),
-        boxShadow: 'none',
-      }
-    }
-  }
-})
-const rarityRankLabel = computed(() => {
-  if (!rarityMeta.value) {
-    return ''
-  }
-
-  return t('result.rarityRank', {
-    rank: rarityMeta.value.rank,
-    total: rarityMeta.value.total,
-  }, `相对稀有排名 #${rarityMeta.value.rank}/${rarityMeta.value.total}`)
-})
-const raritySummaryLabel = computed(() => {
-  if (!rarityMeta.value) {
-    return ''
-  }
-
-  return t(`result.rarityTierDescriptions.${rarityMeta.value.tier}`, {
-    start: rarityMeta.value.startRank,
-    end: rarityMeta.value.endRank,
-  })
-})
-const probabilityLabel = computed(() => {
-  if (!result.value) {
-    return ''
-  }
-
-  return t('result.populationProbability', {
-    value: displayProbability.value,
-  }, `理论命中率 ${displayProbability.value}%`)
-})
 const strongestTrait = computed(() => {
   if (!result.value) {
     return null
@@ -460,12 +346,6 @@ function viewMatchedCharacter(characterId: string) {
           <p class="small-title">{{ t('result.hitCharacter') }}</p>
           <h3>{{ primaryCharacter ? getLocalizedCharacterName(primaryCharacter, locale, { revealHidden: true }) : t('archetypes.' + result.archetype.id + '.name', undefined, result.archetype.name) }}</h3>
           <p v-if="primaryCharacter && isHiddenCharacter(primaryCharacter)" class="profile-hidden-flag">{{ getHiddenCharacterTitle(locale, primaryCharacter) }}</p>
-          <p class="profile-rarity">
-            <span class="rarity-pill rarity-pill--sidebar" :style="rarityTierStyle">{{ rarityTierLabel }}</span>
-          </p>
-          <p class="profile-probability">{{ raritySummaryLabel }}</p>
-          <p class="profile-probability">{{ rarityRankLabel }}</p>
-          <p class="profile-probability">{{ probabilityLabel }}</p>
           
           <div v-if="primaryCharacter && displayTags.length" class="sidebar-tags-wrap" style="margin-top: 16px;">
             <span v-for="tag in displayTags" :key="tag"># {{ tag }}</span>
@@ -1534,22 +1414,6 @@ function viewMatchedCharacter(characterId: string) {
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-}
-
-.profile-rarity {
-  margin: 10px 0 0;
-}
-
-.rarity-pill--sidebar {
-  min-height: 34px;
-  font-size: 16px;
-}
-
-.profile-probability {
-  margin: 6px 0 0;
-  color: #5f6b75;
-  font-size: 14px;
-  font-weight: 700;
 }
 
 .nav-card {

@@ -31,35 +31,6 @@
       </div>
     </section>
 
-    <section class="types-preview">
-      <div class="container">
-        <h2 class="section-title">性格类型预览</h2>
-        <p class="section-subtitle">在《燕云十六声》的江湖中，你会是哪类人物？</p>
-        <div class="types-grid">
-          <RouterLink to="/characters" class="type-card">
-            <span class="type-letter">INTJ</span>
-            <span class="type-name">冰封观察者</span>
-            <span class="type-count">72人</span>
-          </RouterLink>
-          <RouterLink to="/characters" class="type-card">
-            <span class="type-letter">ISTJ</span>
-            <span class="type-name">誓约统领</span>
-            <span class="type-count">32人</span>
-          </RouterLink>
-          <RouterLink to="/characters" class="type-card">
-            <span class="type-letter">INFP</span>
-            <span class="type-name">温柔医者</span>
-            <span class="type-count">14人</span>
-          </RouterLink>
-          <RouterLink to="/characters" class="type-card">
-            <span class="type-letter">ENTJ</span>
-            <span class="type-name">光耀领袖</span>
-            <span class="type-count">5人</span>
-          </RouterLink>
-        </div>
-      </div>
-    </section>
-
     <section class="cta">
       <div class="container cta-inner">
         <h2>准备好探索你的江湖身份了吗？</h2>
@@ -84,15 +55,6 @@
 .stat-item { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 2rem 1rem; }
 .stat-value { margin: 0; font-size: 2.5rem; font-weight: 700; color: var(--primary); }
 .stat-label { margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--text-muted); }
-.types-preview { padding: 5rem 0; background: rgba(13,13,13,0.7); backdrop-filter: blur(4px); }
-.section-title { font-family: var(--display-font); font-size: 2rem; color: var(--primary); margin: 0 0 0.75rem; text-align: center; text-shadow: 0 0 30px rgba(201,162,39,0.2); }
-.section-subtitle { color: var(--text-muted); text-align: center; margin: 0 0 3rem; }
-.types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-.type-card { display: flex; flex-direction: column; align-items: center; padding: 2rem 1.5rem; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-xl); text-decoration: none; transition: all 0.3s; }
-.type-card:hover { border-color: var(--primary); box-shadow: 0 0 30px rgba(201,162,39,0.15); transform: translateY(-4px); }
-.type-letter { font-family: var(--display-font); font-size: 2rem; font-weight: 700; color: var(--primary); }
-.type-name { font-size: 1rem; color: var(--text); margin: 0.5rem 0; }
-.type-count { font-size: 0.85rem; color: var(--text-muted); }
 .cta { padding: 6rem 0; background: linear-gradient(180deg, var(--bg) 0%%, var(--bg-soft) 100%%); text-align: center; }
 .cta-inner h2 { font-family: var(--display-font); font-size: 2rem; color: var(--text); margin: 0 0 2rem; }
 @media (max-width: 768px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
