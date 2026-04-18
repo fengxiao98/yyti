@@ -11,21 +11,21 @@ import { normalizeMbtiCode } from '../utils/quizEngine'
 
 // MBTI 娱乐化名称和emoji映射
 const FUNNY_MBTI_DATA: Record<string, { name: string; emoji: string; desc: string; quote: string; avatar: string }> = {
-  'INTJ': { name: '【冻伤的苦瓜】', emoji: '🥒', desc: '高冷神秘，思维深邃，内心戏丰富', quote: '别靠近我，我在规划拯救世界的第37种方案', avatar: '/yyti/funny-avatars/INTJ.png' },
-  'ISTJ': { name: '【晒干的冬瓜】', emoji: '🎃', desc: '稳重可靠，原则性强，默默付出', quote: '规则是底线，但我不说我也偷偷帮人', avatar: '/yyti/funny-avatars/ISTJ.png' },
-  'INTP': { name: '【塑料的假瓜】', emoji: '🎱', desc: '逻辑大师，理论派，社交绝缘体', quote: '我不是冷漠，我只是还没想好怎么回应你', avatar: '/yyti/funny-avatars/INTP.png' },
-  'ISTP': { name: '【带刺的黄瓜】', emoji: '🥒', desc: '动手能力强，冷静观察者', quote: '少说话多做事，实在不行就拆开看看', avatar: '/yyti/funny-avatars/ISTP.png' },
-  'INFP': { name: '【起沙的西红柿】', emoji: '🍅', desc: '理想主义者，内心柔软，治愈系', quote: '世界对我很坏，但我还是想对它温柔', avatar: '/yyti/funny-avatars/INFP.png' },
-  'ISFJ': { name: '【熟透的水蜜桃】', emoji: '🍑', desc: '温柔守护，默默照顾，暖心天使', quote: '你饿了吗？我给你热了粥，凉了我再去热', avatar: '/yyti/funny-avatars/ISFJ.png' },
-  'ENFP': { name: '【蹦迪的圣女果】', emoji: '🍅', desc: '活力四射，社交达人，创意无限', quote: '走啊！今天有个超棒的 idea 要和你分享！', avatar: '/yyti/funny-avatars/ENFP.png' },
-  'ESFJ': { name: '【切片的木瓜】', emoji: '🍈', desc: '热情洋溢，人际润滑剂，值得信赖', quote: '大家开心我就开心，你们怎么都不说话呀', avatar: '/yyti/funny-avatars/ESFJ.png' },
-  'ESFP': { name: '【尖叫的火龙果】', emoji: '🐉', desc: '舞台王者，魅力四射，即兴表演家', quote: '快看我！今晚我是主角！你们都要看我！', avatar: '/yyti/funny-avatars/ESFP.png' },
-  'INFJ': { name: '【发霉的老南瓜】', emoji: '🎃', desc: '洞察人心，神秘导师，理想主义者', quote: '我能感觉到你的痛苦，你信吗？', avatar: '/yyti/funny-avatars/INFJ.png' },
-  'ISFP': { name: '【没熟的羊角蜜】', emoji: '🍈', desc: '艺术家气质，随性自由，美学大师', quote: '不要催我，我在感受这个世界...', avatar: '/yyti/funny-avatars/ISFP.png' },
-  'ESTJ': { name: '【开封大西瓜】', emoji: '🍉', desc: '霸道总裁，执行力强，管理人才', quote: '按我说的做，别问为什么，执行力第一', avatar: '/yyti/funny-avatars/ESTJ.png' },
-  'ENTJ': { name: '【砸人的哈密瓜】', emoji: '🍈', desc: '领袖气质，决策果断，天生的指挥官', quote: '跟着我，这个赛道我要定了', avatar: '/yyti/funny-avatars/ENTJ.png' },
-  'ESTP': { name: '【发飙的榴莲】', emoji: '🥝', desc: '刺激追求者，社交高手，行动派', quote: '想那么多干嘛，先干了再说！', avatar: '/yyti/funny-avatars/ESTP.png' },
-  'ENTP': { name: '【变异的飞碟瓜】', emoji: '🛸', desc: '点子大王，辩论高手，脑洞无限', quote: '等等，我有一个更疯狂的想法...', avatar: '/yyti/funny-avatars/ENTP.png' },
+  'INTJ': { name: '【冻伤的苦瓜】', emoji: '🥒', desc: '高冷神秘，思维深邃，内心戏丰富', quote: '别靠近我，我在规划拯救世界的第37种方案', avatar: '/funny-avatars/INTJ.png' },
+  'ISTJ': { name: '【晒干的冬瓜】', emoji: '🎃', desc: '稳重可靠，原则性强，默默付出', quote: '规则是底线，但我不说我也偷偷帮人', avatar: '/funny-avatars/ISTJ.png' },
+  'INTP': { name: '【塑料的假瓜】', emoji: '🎱', desc: '逻辑大师，理论派，社交绝缘体', quote: '我不是冷漠，我只是还没想好怎么回应你', avatar: '/funny-avatars/INTP.png' },
+  'ISTP': { name: '【带刺的黄瓜】', emoji: '🥒', desc: '动手能力强，冷静观察者', quote: '少说话多做事，实在不行就拆开看看', avatar: '/funny-avatars/ISTP.png' },
+  'INFP': { name: '【起沙的西红柿】', emoji: '🍅', desc: '理想主义者，内心柔软，治愈系', quote: '世界对我很坏，但我还是想对它温柔', avatar: '/funny-avatars/INFP.png' },
+  'ISFJ': { name: '【熟透的水蜜桃】', emoji: '🍑', desc: '温柔守护，默默照顾，暖心天使', quote: '你饿了吗？我给你热了粥，凉了我再去热', avatar: '/funny-avatars/ISFJ.png' },
+  'ENFP': { name: '【蹦迪的圣女果】', emoji: '🍅', desc: '活力四射，社交达人，创意无限', quote: '走啊！今天有个超棒的 idea 要和你分享！', avatar: '/funny-avatars/ENFP.png' },
+  'ESFJ': { name: '【切片的木瓜】', emoji: '🍈', desc: '热情洋溢，人际润滑剂，值得信赖', quote: '大家开心我就开心，你们怎么都不说话呀', avatar: '/funny-avatars/ESFJ.png' },
+  'ESFP': { name: '【尖叫的火龙果】', emoji: '🐉', desc: '舞台王者，魅力四射，即兴表演家', quote: '快看我！今晚我是主角！你们都要看我！', avatar: '/funny-avatars/ESFP.png' },
+  'INFJ': { name: '【发霉的老南瓜】', emoji: '🎃', desc: '洞察人心，神秘导师，理想主义者', quote: '我能感觉到你的痛苦，你信吗？', avatar: '/funny-avatars/INFJ.png' },
+  'ISFP': { name: '【没熟的羊角蜜】', emoji: '🍈', desc: '艺术家气质，随性自由，美学大师', quote: '不要催我，我在感受这个世界...', avatar: '/funny-avatars/ISFP.png' },
+  'ESTJ': { name: '【开封大西瓜】', emoji: '🍉', desc: '霸道总裁，执行力强，管理人才', quote: '按我说的做，别问为什么，执行力第一', avatar: '/funny-avatars/ESTJ.png' },
+  'ENTJ': { name: '【砸人的哈密瓜】', emoji: '🍈', desc: '领袖气质，决策果断，天生的指挥官', quote: '跟着我，这个赛道我要定了', avatar: '/funny-avatars/ENTJ.png' },
+  'ESTP': { name: '【发飙的榴莲】', emoji: '🥝', desc: '刺激追求者，社交高手，行动派', quote: '想那么多干嘛，先干了再说！', avatar: '/funny-avatars/ESTP.png' },
+  'ENTP': { name: '【变异的飞碟瓜】', emoji: '🛸', desc: '点子大王，辩论高手，脑洞无限', quote: '等等，我有一个更疯狂的想法...', avatar: '/funny-avatars/ENTP.png' },
 }
 
 const FUNNY_MBTI_NAMES: Record<string, string> = Object.fromEntries(
