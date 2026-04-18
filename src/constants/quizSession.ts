@@ -1,0 +1,1 @@
+export const QUIZ_SESSION_QUESTION_COUNT = 12

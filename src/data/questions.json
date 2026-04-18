@@ -1,0 +1,410 @@
+[
+  {
+    "id": "yq1",
+    "text": "【开封街头】名剑大会正在进行，剑客们在擂台上比武。人群高声叫好。\n\nA.挤进人群最前排观看\nB.找个高处远观分析\nC.掏出铜锣开始收门票\nD.找个角落睡觉等结束",
+    "scene": "开封街头",
+    "dimension": "E_I",
+    "sign": 1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 1,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 2,
+      "hero": 2,
+      "lonewolf": -2,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq2",
+    "text": "【清河武馆】你想练一门新剑法，却发现秘籍晦涩难懂。\n\nA.请教师兄弟\nB.自己闭关研读\nC.找个说书人帮忙翻译\nD.把秘籍当枕头睡一觉",
+    "scene": "清河武馆",
+    "dimension": "E_I",
+    "sign": -1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 0,
+      "hero": -1,
+      "lonewolf": 2,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq3",
+    "text": "【茶馆】说书人讲秘闻：不见山藏着失传神功...\n\nA.立刻起身去探\nB.留下喝茶研究\nC.假装认识神功传人要借钱\nD.掏出干粮边吃边听",
+    "scene": "茶馆",
+    "dimension": "E_I",
+    "sign": 1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 1,
+      "hero": 2,
+      "lonewolf": -1,
+      "trickster": 1
+    }
+  },
+  {
+    "id": "yq4",
+    "text": "【客栈】隔壁来了一群江湖人喝酒划拳，很热闹。\n\nA.凑过去打听消息\nB.关上门继续自己的事\nC.假装是他们的人混入拼酒\nD.把耳朵贴在墙上偷听",
+    "scene": "客栈",
+    "dimension": "E_I",
+    "sign": 1,
+    "weights": {
+      "strategist": 0,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 1,
+      "hero": 1,
+      "lonewolf": -2,
+      "trickster": 1
+    }
+  },
+  {
+    "id": "yq5",
+    "text": "【酒楼】你独自吃饭，旁边武林人士在谈某门神功。\n\nA.主动搭话请教\nB.安静吃饭偷听\nC.假装是神功传人要收徒\nD.用筷子敲碗假装暗号",
+    "scene": "开封酒楼",
+    "dimension": "E_I",
+    "sign": 1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 0,
+      "hero": 1,
+      "lonewolf": -1,
+      "trickster": 1
+    }
+  },
+  {
+    "id": "yq6",
+    "text": "【名剑大会】后台各路剑客正在交流心得。\n\nA.主动过去攀谈\nB.独自角落休息\nC.假装是记者采访各派\nD.拿出画像开始写生",
+    "scene": "名剑大会",
+    "dimension": "E_I",
+    "sign": 1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 0,
+      "hero": 1,
+      "lonewolf": -2,
+      "trickster": 1
+    }
+  },
+  {
+    "id": "yq7",
+    "text": "【河西商队】商队遇山贼埋伏。你发现贼首虽勇，但阵型有破绽。\n\nA.指挥商队反击\nB.悄悄从侧面突围\nC.假装山贼内应喊话\nD.往天空放信号弹求救",
+    "scene": "河西商队",
+    "dimension": "T_F",
+    "sign": 1,
+    "weights": {
+      "strategist": 2,
+      "ruler": 2,
+      "healer": 0,
+      "guardian": 1,
+      "berserker": 0,
+      "hero": 1,
+      "lonewolf": -1,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq8",
+    "text": "【不见山】一位剑客在山洞修炼三天三夜，只为参透一招剑法。\n\nA.敬佩并上前请教\nB.默默观察记录\nC.假装送饭的混入偷学\nD.在洞口打坐陪他一起",
+    "scene": "不见山",
+    "dimension": "T_F",
+    "sign": -1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 1,
+      "berserker": -1,
+      "hero": -1,
+      "lonewolf": 2,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq9",
+    "text": "【清河湖畔】女侠发呆：江湖纷争何时休？不如扁舟一叶。\n\nA.上前安慰开导\nB.默默陪她看湖\nC.假装算命先生说她红鸾星动\nD.递上一壶酒陪她喝",
+    "scene": "清河湖畔",
+    "dimension": "T_F",
+    "sign": 1,
+    "weights": {
+      "strategist": 0,
+      "ruler": 0,
+      "healer": 2,
+      "guardian": 1,
+      "berserker": 0,
+      "hero": 0,
+      "lonewolf": -1,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq10",
+    "text": "【悬剑据点】藏宝图模糊，只写悟者得之。\n\nA.仔细研究线索\nB.找当地人打听\nC.假装悟道成功去领赏\nD.把图纹在身上留纪念",
+    "scene": "悬剑据点",
+    "dimension": "S_N",
+    "sign": 1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 0,
+      "hero": 0,
+      "lonewolf": 1,
+      "trickster": 1
+    }
+  },
+  {
+    "id": "yq11",
+    "text": "【清河武馆】秘籍前半是基础，后半是心法。你会？\n\nA.按顺序从基础练起\nB.直接跳到心法部分\nC.把秘籍拆开卖两份\nD.找个不会武功的来看效果",
+    "scene": "清河武馆",
+    "dimension": "S_N",
+    "sign": -1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 1,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": -1,
+      "hero": 0,
+      "lonewolf": 1,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq12",
+    "text": "【不见山】夜中山雾弥漫，远处传来奇怪声音。\n\nA.循声探查\nB.原地警戒观察\nC.大喊一声听回音方向\nD.假装幻听继续睡觉",
+    "scene": "不见山",
+    "dimension": "S_N",
+    "sign": 1,
+    "weights": {
+      "strategist": 0,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 1,
+      "hero": 1,
+      "lonewolf": 1,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq13",
+    "text": "【悬剑任务】刺杀贪官，但他俸禄都寄给老母。\n\nA.完成任务不管其他\nB.先查清真相再说\nC.假装刺客去敲诈贪官\nD.把俸禄单偷走让他尽不了孝",
+    "scene": "悬剑密室",
+    "dimension": "J_P",
+    "sign": 1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 1,
+      "healer": 0,
+      "guardian": 1,
+      "berserker": 0,
+      "hero": 0,
+      "lonewolf": 0,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq14",
+    "text": "【茶馆】遇到落魄剑客，他说自己曾是一代宗师，如今虎落平阳。\n\nA.请他喝酒倾听\nB.悄悄离开\nC.假装崇拜求他收徒\nD.邀请他一起卖艺赚钱",
+    "scene": "茶馆",
+    "dimension": "J_P",
+    "sign": -1,
+    "weights": {
+      "strategist": 0,
+      "ruler": 0,
+      "healer": 1,
+      "guardian": 1,
+      "berserker": 0,
+      "hero": 0,
+      "lonewolf": 1,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq15",
+    "text": "【清河武馆】一位师兄因比武失败而沮丧，你作为好友会？\n\nA.陪他喝酒解闷\nB.帮他分析原因\nC.假装自己更惨来安慰\nD.拉他去街上吃小吃散心",
+    "scene": "清河武馆",
+    "dimension": "J_P",
+    "sign": 1,
+    "weights": {
+      "strategist": 0,
+      "ruler": 0,
+      "healer": 2,
+      "guardian": 1,
+      "berserker": 0,
+      "hero": 0,
+      "lonewolf": -1,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq16",
+    "text": "【酒楼冲突】隔壁桌的江湖人正在欺负一个小二。\n\nA.上前制止\nB.假装没看见\nC.假装认识小二帮他说情\nD.偷偷往菜里吐口水",
+    "scene": "开封酒楼",
+    "dimension": "J_P",
+    "sign": -1,
+    "weights": {
+      "strategist": 0,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 1,
+      "berserker": 1,
+      "hero": 1,
+      "lonewolf": 1,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq17",
+    "text": "【河西商队】镖师们浴血奋战，镖头请求你把货物送到。\n\nA.接下任务誓死送达\nB.婉拒不愿涉险\nC.假装答应半路卖掉\nD.提出要分成才去",
+    "scene": "河西商队",
+    "dimension": "J_P",
+    "sign": 1,
+    "weights": {
+      "strategist": 0,
+      "ruler": 1,
+      "healer": 0,
+      "guardian": 2,
+      "berserker": 1,
+      "hero": 1,
+      "lonewolf": -2,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq18",
+    "text": "【开封酒楼】名剑大会落幕，有人张罗酒菜庆祝。\n\nA.欣然加入\nB.婉拒回去休息\nC.假装路过蹭吃蹭喝\nD.拿出银两说自己请客",
+    "scene": "开封酒楼",
+    "dimension": "J_P",
+    "sign": -1,
+    "weights": {
+      "strategist": 0,
+      "ruler": 0,
+      "healer": 1,
+      "guardian": 0,
+      "berserker": 0,
+      "hero": 0,
+      "lonewolf": 2,
+      "trickster": 1
+    }
+  },
+  {
+    "id": "yq19",
+    "text": "【开封商铺】商人邀你做丝绸生意，但你计划游历江湖一年。\n\nA.婉拒继续计划\nB.先做生意再出游\nC.假装考虑骗他先投资\nD.拉他一起游历卖货",
+    "scene": "开封商铺",
+    "dimension": "S_N",
+    "sign": 1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 0,
+      "hero": 0,
+      "lonewolf": 2,
+      "trickster": 1
+    }
+  },
+  {
+    "id": "yq20",
+    "text": "【茶馆】说书人：今晚子时不见山有大事，错过等十年。\n\nA.立刻动身前往\nB.继续喝茶不信\nC.假装已去过骗情报\nD.去之前先买份夜宵",
+    "scene": "茶馆",
+    "dimension": "S_N",
+    "sign": -1,
+    "weights": {
+      "strategist": 0,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 1,
+      "hero": 1,
+      "lonewolf": 1,
+      "trickster": 1
+    }
+  },
+  {
+    "id": "yq21",
+    "text": "【名剑大会】比赛即将开始，你还在研究对手弱点。\n\nA.放弃研究直接上场\nB.抓紧时间继续分析\nC.假装受伤拖延时间\nD.往对手水里下泻药",
+    "scene": "名剑大会",
+    "dimension": "S_N",
+    "sign": 1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 1,
+      "hero": 0,
+      "lonewolf": 1,
+      "trickster": 1
+    }
+  },
+  {
+    "id": "yq22",
+    "text": "【清河武馆】你计划三个月学会一套剑法。\n\nA.按部就班每天练习\nB.挑关键招式速成\nC.假装已经学会去炫耀\nD.先写本书记录再练",
+    "scene": "清河武馆",
+    "dimension": "S_N",
+    "sign": -1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 1,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 0,
+      "hero": 0,
+      "lonewolf": 0,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq23",
+    "text": "【不见山迷路】你在不见山中迷了路，天色渐暗。\n\nA.找高处辨认方向\nB.原地等待救援\nC.大喊救命等回音\nD.找个山洞生火过夜",
+    "scene": "不见山",
+    "dimension": "S_N",
+    "sign": 1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 1,
+      "berserker": 0,
+      "hero": 0,
+      "lonewolf": 0,
+      "trickster": 0
+    }
+  },
+  {
+    "id": "yq24",
+    "text": "【清河武馆】你得到一本残缺秘籍，只有下半部分。\n\nA.先练着再说\nB.四处寻找上半部分\nC.假装有完整版卖秘籍\nD.根据下半部分逆向推导",
+    "scene": "清河武馆",
+    "dimension": "S_N",
+    "sign": -1,
+    "weights": {
+      "strategist": 1,
+      "ruler": 0,
+      "healer": 0,
+      "guardian": 0,
+      "berserker": 0,
+      "hero": 0,
+      "lonewolf": 1,
+      "trickster": 1
+    }
+  }
+]

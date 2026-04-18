@@ -1,0 +1,1968 @@
+<script setup lang="ts">
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+
+import AdsenseSlot from '../components/AdsenseSlot.vue'
+import AppIcon from '../components/AppIcon.vue'
+import { useQuiz } from '../composables/useQuiz'
+import { useI18n } from '../i18n'
+import { getHiddenCharacterNote, getHiddenCharacterTags, getHiddenCharacterTitle, getLocalizedCharacterName, getLocalizedCharacterSeries, isHiddenCharacter } from '../i18n/characters'
+import { getCharacterRarityMeta } from '../utils/characterRarity'
+import { formatCharacterProbability } from '../utils/characterProbability'
+import { normalizeMbtiCode } from '../utils/quizEngine'
+
+// MBTI 娱乐化名称和emoji映射
+const FUNNY_MBTI_DATA: Record<string, { name: string; emoji: string; desc: string; quote: string; avatar: string }> = {
+  'INTJ': { name: '【冻伤的苦瓜】', emoji: '🥒', desc: '高冷神秘，思维深邃，内心戏丰富', quote: '别靠近我，我在规划拯救世界的第37种方案', avatar: '/yyti/funny-avatars/INTJ.png' },
+  'ISTJ': { name: '【晒干的冬瓜】', emoji: '🎃', desc: '稳重可靠，原则性强，默默付出', quote: '规则是底线，但我不说我也偷偷帮人', avatar: '/yyti/funny-avatars/ISTJ.png' },
+  'INTP': { name: '【塑料的假瓜】', emoji: '🎱', desc: '逻辑大师，理论派，社交绝缘体', quote: '我不是冷漠，我只是还没想好怎么回应你', avatar: '/yyti/funny-avatars/INTP.png' },
+  'ISTP': { name: '【带刺的黄瓜】', emoji: '🥒', desc: '动手能力强，冷静观察者', quote: '少说话多做事，实在不行就拆开看看', avatar: '/yyti/funny-avatars/ISTP.png' },
+  'INFP': { name: '【起沙的西红柿】', emoji: '🍅', desc: '理想主义者，内心柔软，治愈系', quote: '世界对我很坏，但我还是想对它温柔', avatar: '/yyti/funny-avatars/INFP.png' },
+  'ISFJ': { name: '【熟透的水蜜桃】', emoji: '🍑', desc: '温柔守护，默默照顾，暖心天使', quote: '你饿了吗？我给你热了粥，凉了我再去热', avatar: '/yyti/funny-avatars/ISFJ.png' },
+  'ENFP': { name: '【蹦迪的圣女果】', emoji: '🍅', desc: '活力四射，社交达人，创意无限', quote: '走啊！今天有个超棒的 idea 要和你分享！', avatar: '/yyti/funny-avatars/ENFP.png' },
+  'ESFJ': { name: '【切片的木瓜】', emoji: '🍈', desc: '热情洋溢，人际润滑剂，值得信赖', quote: '大家开心我就开心，你们怎么都不说话呀', avatar: '/yyti/funny-avatars/ESFJ.png' },
+  'ESFP': { name: '【尖叫的火龙果】', emoji: '🐉', desc: '舞台王者，魅力四射，即兴表演家', quote: '快看我！今晚我是主角！你们都要看我！', avatar: '/yyti/funny-avatars/ESFP.png' },
+  'INFJ': { name: '【发霉的老南瓜】', emoji: '🎃', desc: '洞察人心，神秘导师，理想主义者', quote: '我能感觉到你的痛苦，你信吗？', avatar: '/yyti/funny-avatars/INFJ.png' },
+  'ISFP': { name: '【没熟的羊角蜜】', emoji: '🍈', desc: '艺术家气质，随性自由，美学大师', quote: '不要催我，我在感受这个世界...', avatar: '/yyti/funny-avatars/ISFP.png' },
+  'ESTJ': { name: '【开封大西瓜】', emoji: '🍉', desc: '霸道总裁，执行力强，管理人才', quote: '按我说的做，别问为什么，执行力第一', avatar: '/yyti/funny-avatars/ESTJ.png' },
+  'ENTJ': { name: '【砸人的哈密瓜】', emoji: '🍈', desc: '领袖气质，决策果断，天生的指挥官', quote: '跟着我，这个赛道我要定了', avatar: '/yyti/funny-avatars/ENTJ.png' },
+  'ESTP': { name: '【发飙的榴莲】', emoji: '🥝', desc: '刺激追求者，社交高手，行动派', quote: '想那么多干嘛，先干了再说！', avatar: '/yyti/funny-avatars/ESTP.png' },
+  'ENTP': { name: '【变异的飞碟瓜】', emoji: '🛸', desc: '点子大王，辩论高手，脑洞无限', quote: '等等，我有一个更疯狂的想法...', avatar: '/yyti/funny-avatars/ENTP.png' },
+}
+
+const FUNNY_MBTI_NAMES: Record<string, string> = Object.fromEntries(
+  Object.entries(FUNNY_MBTI_DATA).map(([k, v]) => [k, v.name])
+)
+
+const route = useRoute()
+const router = useRouter()
+const quiz = useQuiz()
+const activeDebugResult = ref<ReturnType<typeof quiz.createDebugResult>>(null)
+const result = computed(() => activeDebugResult.value ?? quiz.latestResult.value)
+const { locale, t, tm } = useI18n()
+const resultAdSlot = String(import.meta.env.VITE_ADSENSE_SLOT_RESULT ?? '').trim()
+
+// 结果页需要数据来处理 debug 查询和角色匹配
+onMounted(async () => {
+  await quiz.ensureData()
+  quiz.resumeLastResult()
+  applyDebugResultFromRoute()
+
+  if (!result.value) {
+    void router.replace('/quiz')
+  }
+})
+
+watch(
+  () => [route.query.type, route.query.character],
+  () => {
+    applyDebugResultFromRoute()
+
+    if (!result.value) {
+      void router.replace('/quiz')
+    }
+  },
+)
+
+function retry() {
+  quiz.resetQuiz()
+  void router.push('/quiz')
+}
+
+function applyDebugResultFromRoute() {
+  const normalizedType = normalizeMbtiCode(String(route.query.type ?? ''))
+  const requestedCharacterId = String(route.query.character ?? '').trim().toLowerCase()
+
+  if (!normalizedType && !requestedCharacterId) {
+    activeDebugResult.value = null
+    return
+  }
+
+  const preferredCharacter = requestedCharacterId
+    ? quiz.characters.value.find((item) => item.id === requestedCharacterId)
+    : null
+
+  // Backward compatible with old debug links using ?type=XXXX.
+  const fallbackCharacter = !preferredCharacter && normalizedType
+    ? quiz.characters.value.find((item) => item.matchCode === normalizedType)
+    : null
+
+  const characterId = preferredCharacter?.id ?? fallbackCharacter?.id ?? ''
+  activeDebugResult.value = characterId
+    ? quiz.createDebugResult(characterId)
+    : null
+}
+
+const primaryCharacter = computed(() => result.value?.characterMatches?.[0] ?? null)
+const characterImage = computed(() => {
+  const primary = primaryCharacter.value
+  if (!primary) return ''
+  return primary.image || `/images/characters/${primary.id}.png`
+})
+const secondaryCharacterMatches = computed(() => result.value?.topCharacterMatches?.slice(1, 3) ?? [])
+const displayTags = computed(() => {
+  if (!primaryCharacter.value) {
+    return []
+  }
+
+  return isHiddenCharacter(primaryCharacter.value)
+    ? getHiddenCharacterTags(locale.value)
+    : primaryCharacter.value.tags.map((tag, idx) =>
+        t('characters.' + primaryCharacter.value!.id + '.tags.' + idx, undefined, tag),
+      )
+})
+const displayCode = computed(() => primaryCharacter.value?.matchCode ?? result.value?.mbtiCode ?? result.value?.code ?? '')
+const displayFunnyName = computed(() => {
+  const code = displayCode.value
+  return FUNNY_MBTI_NAMES[code] ?? code
+})
+const displayFunnyData = computed(() => {
+  const code = displayCode.value
+  return FUNNY_MBTI_DATA[code] ?? { name: code, emoji: '🎭', desc: '' }
+})
+const displayProbability = computed(() => formatCharacterProbability(result.value?.matchProbability ?? 0))
+const resultThemeColor = computed(() => primaryCharacter.value?.accent ?? result.value?.archetype.accent ?? '#e2ad3b')
+function hexToRgb(hex: string) {
+  const normalized = hex.replace('#', '')
+  const full = normalized.length === 3
+    ? normalized.split('').map((char) => char + char).join('')
+    : normalized
+
+  return {
+    r: parseInt(full.substring(0, 2), 16),
+    g: parseInt(full.substring(2, 4), 16),
+    b: parseInt(full.substring(4, 6), 16),
+  }
+}
+
+function mixRgb(base: { r: number; g: number; b: number }, target: { r: number; g: number; b: number }, weight: number) {
+  const ratio = Math.max(0, Math.min(1, weight))
+  return {
+    r: Math.round(base.r * (1 - ratio) + target.r * ratio),
+    g: Math.round(base.g * (1 - ratio) + target.g * ratio),
+    b: Math.round(base.b * (1 - ratio) + target.b * ratio),
+  }
+}
+
+function toRgbString(color: { r: number; g: number; b: number }, alpha?: number) {
+  if (alpha === undefined) {
+    return `rgb(${color.r}, ${color.g}, ${color.b})`
+  }
+
+  return `rgba(${color.r}, ${color.g}, ${color.b}, ${alpha})`
+}
+
+const rarityMeta = computed(() => getCharacterRarityMeta(primaryCharacter.value?.id))
+const rarityTierLabel = computed(() => {
+  const tier = rarityMeta.value?.tier
+  return tier
+    ? t(`result.rarityTiers.${tier}`, undefined, tier)
+    : '--'
+})
+const rarityTierStyle = computed(() => {
+  const base = hexToRgb(resultThemeColor.value)
+  const white = { r: 255, g: 255, b: 255 }
+  const dark = { r: 47, g: 58, b: 69 }
+
+  switch (rarityMeta.value?.tier) {
+    case 'ur': {
+      const text = mixRgb(base, dark, 0.22)
+      return {
+        color: toRgbString(text),
+        background: toRgbString(base, 0.28),
+        borderColor: toRgbString(base, 0.5),
+        boxShadow: `0 8px 18px ${toRgbString(base, 0.18)}`,
+      }
+    }
+    case 'ssr': {
+      const text = mixRgb(base, dark, 0.3)
+      return {
+        color: toRgbString(text),
+        background: toRgbString(base, 0.18),
+        borderColor: toRgbString(base, 0.34),
+        boxShadow: `0 6px 14px ${toRgbString(base, 0.12)}`,
+      }
+    }
+    case 'sr': {
+      const text = mixRgb(base, dark, 0.4)
+      return {
+        color: toRgbString(text),
+        background: toRgbString(base, 0.1),
+        borderColor: toRgbString(base, 0.22),
+        boxShadow: 'none',
+      }
+    }
+    default: {
+      const muted = mixRgb(base, white, 0.72)
+      const text = mixRgb(base, dark, 0.52)
+      return {
+        color: toRgbString(text),
+        background: toRgbString(muted, 0.32),
+        borderColor: toRgbString(base, 0.16),
+        boxShadow: 'none',
+      }
+    }
+  }
+})
+const rarityRankLabel = computed(() => {
+  if (!rarityMeta.value) {
+    return ''
+  }
+
+  return t('result.rarityRank', {
+    rank: rarityMeta.value.rank,
+    total: rarityMeta.value.total,
+  }, `相对稀有排名 #${rarityMeta.value.rank}/${rarityMeta.value.total}`)
+})
+const raritySummaryLabel = computed(() => {
+  if (!rarityMeta.value) {
+    return ''
+  }
+
+  return t(`result.rarityTierDescriptions.${rarityMeta.value.tier}`, {
+    start: rarityMeta.value.startRank,
+    end: rarityMeta.value.endRank,
+  })
+})
+const probabilityLabel = computed(() => {
+  if (!result.value) {
+    return ''
+  }
+
+  return t('result.populationProbability', {
+    value: displayProbability.value,
+  }, `理论命中率 ${displayProbability.value}%`)
+})
+const strongestTrait = computed(() => {
+  if (!result.value) {
+    return null
+  }
+
+  return traits.value.reduce((strongest, trait) => {
+    const currentScore = result.value!.scores[trait.id]
+
+    if (!strongest || currentScore.percentage > strongest.score.percentage) {
+      return {
+        trait,
+        score: currentScore,
+      }
+    }
+
+    return strongest
+  }, null as { trait: (typeof traits.value)[number]; score: (typeof result.value.scores)[TraitDimension] } | null)
+})
+
+type TraitDimension = 'E_I' | 'S_N' | 'T_F' | 'J_P'
+
+const traits = computed(() => {
+  const tDims = tm<Record<string, string[]>>('result.dimensions');
+  return [
+    { id: 'E_I' as const, leftCode: 'E', leftLabel: tDims.E_I[0], rightCode: 'I', rightLabel: tDims.E_I[1], color: '#4298B4' },
+    { id: 'S_N' as const, leftCode: 'S', leftLabel: tDims.S_N[0], rightCode: 'N', rightLabel: tDims.S_N[1], color: '#E4AE3A' },
+    { id: 'T_F' as const, leftCode: 'T', leftLabel: tDims.T_F[0], rightCode: 'F', rightLabel: tDims.T_F[1], color: '#33A474' },
+    { id: 'J_P' as const, leftCode: 'J', leftLabel: tDims.J_P[0], rightCode: 'P', rightLabel: tDims.J_P[1], color: '#88619A' },
+  ];
+})
+
+function getHandlePosition(traitId: TraitDimension, leftCode: string) {
+  if (!result.value) return 50
+
+  const score = result.value.scores[traitId]
+  const percent = score.percentage
+
+  if (score.dominant === leftCode) {
+    return 50 - (percent - 50)
+  }
+
+  return 50 + (percent - 50)
+}
+
+function getDominantTraitLabel(traitId: TraitDimension, leftCode: string, leftLabel: string, rightLabel: string) {
+  if (!result.value) return ''
+  return result.value.scores[traitId].dominant === leftCode ? leftLabel : rightLabel
+}
+
+function scrollToSection(sectionId: string) {
+  if (typeof window === 'undefined') return
+
+  const target = document.getElementById(sectionId)
+  if (!target) return
+
+  window.history.replaceState(null, '', `#${sectionId}`)
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+function viewMatchedCharacter(characterId: string) {
+  void router.push({
+    path: '/result',
+    query: { character: characterId },
+  })
+
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
+</script>
+
+<template>
+  <div v-if="result" class="result-page">
+    <section class="result-hero" :style="{ background: resultThemeColor }">
+      <div class="result-hero-inner">
+        <div class="hero-copy type-box">
+          <div class="hero-badge-wrap">
+            <img :src="displayFunnyData.avatar" :alt="displayFunnyName" class="hero-avatar" />
+            <span class="hero-code">{{ displayFunnyName }}</span>
+            <p class="hero-funny-desc">{{ displayFunnyData.desc }}</p>
+          </div>
+          <p class="hero-quote">"{{ displayFunnyData.quote }}"</p>
+          <p class="hero-archetype-desc">{{ t('archetypes.' + result.archetype.id + '.description', undefined, result.archetype.description) }}</p>
+
+          <div class="hero-actions">
+            <a href="https://github.com/tianxingleo/ACGTI" target="_blank" rel="noopener noreferrer" class="action-btn" style="background: rgba(255, 255, 255, 0.2); color: white; text-decoration: none; border: none;">
+              <svg style="width: 18px; height: 18px;" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              GitHub Star
+            </a>
+            <button class="action-btn ghost" @click="retry">
+              <AppIcon name="refresh" />
+              {{ t('result.retry') }}
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-traits">
+          <h3 class="hero-traits-title">{{ t('result.traitsTitle') }}</h3>
+          <div class="hero-traits-list">
+            <div v-for="trait in traits" :key="trait.id" class="hero-trait-row">
+              <div class="hero-trait-labels">
+                <span>{{ trait.leftLabel }} ({{ trait.leftCode }})</span>
+                <span>{{ trait.rightLabel }} ({{ trait.rightCode }})</span>
+              </div>
+              <div class="hero-trait-bar">
+                <div
+                  class="hero-trait-fill"
+                  :style="{
+                    width: `${getHandlePosition(trait.id, trait.leftCode)}%`,
+                    background: `linear-gradient(90deg, ${trait.color}99, ${trait.color})`,
+                  }"
+                ></div>
+                <span class="hero-trait-percent" :style="{ left: `${getHandlePosition(trait.id, trait.leftCode)}%`, color: trait.color }">
+                  {{ result.scores[trait.id].percentage }}%
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-trait-strongest">
+            <span>{{ t('result.strongest') }}:</span>
+            <strong :style="{ color: strongestTrait?.trait.color ?? '#4298B4' }">
+              {{ strongestTrait?.score.percentage ?? 0 }}% {{ strongestTrait ? getDominantTraitLabel(strongestTrait.trait.id, strongestTrait.trait.leftCode, strongestTrait.trait.leftLabel, strongestTrait.trait.rightLabel) : '' }}
+            </strong>
+          </div>
+
+          <div class="hero-analysis-grid">
+            <article class="analysis-card good">
+              <h3>
+                <AppIcon name="star" />
+                {{ t('result.spotlight', undefined, '亮点表现') }}
+              </h3>
+              <p>{{ t('archetypes.' + result.archetype.id + '.spotlight', undefined, result.archetype.spotlight) }}</p>
+            </article>
+            <article class="analysis-card bad">
+              <h3>
+                <AppIcon name="warning" />
+                {{ t('result.weakness', undefined, '短板分析') }}
+              </h3>
+              <p>{{ t('archetypes.' + result.archetype.id + '.weakness', undefined, result.archetype.weakness) }}</p>
+            </article>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0,0 L0,120 L1200,120 L1200,60 C1000,80 800,20 600,60 C400,100 200,40 0,0 Z" />
+        </svg>
+      </div>
+    </section>
+
+    <div class="result-body">
+      <main class="result-main">
+        <!-- 角色介绍区域 -->
+        <section class="intro-block" v-reveal>
+          <p>{{ primaryCharacter ? (isHiddenCharacter(primaryCharacter) ? getHiddenCharacterNote(locale, primaryCharacter) : t('characters.' + primaryCharacter.id + '.note', undefined, primaryCharacter.note)) : '' }}</p>
+          <div v-if="primaryCharacter?.personaBasis?.type === 'fandom-impression'" class="persona-basis-notice">
+            <span class="persona-basis-badge">{{ t('result.personaBasisBadge') }}</span>
+            <p class="persona-basis-summary">{{ t('result.personaBasisTip') }}</p>
+          </div>
+        </section>
+
+        <section v-if="primaryCharacter && !isHiddenCharacter(primaryCharacter)" class="character-info-section" v-reveal>
+          <div class="character-tags">
+            <span v-for="(tag, idx) in displayTags" :key="idx" class="character-tag">{{ tag }}</span>
+          </div>
+          <p v-if="primaryCharacter.series" class="character-source">来自《{{ primaryCharacter.series }}》</p>
+        </section>
+
+        <section v-if="primaryCharacter && primaryCharacter.biographies && primaryCharacter.biographies.length > 0" class="biographies-section" v-reveal>
+          <div class="section-title-wrap">
+            <div class="section-index"><svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></div>
+            <h2 class="section-title">人物传记</h2>
+          </div>
+          <div class="biographies-list">
+            <div v-for="(bio, idx) in primaryCharacter.biographies" :key="idx" class="biography-item">
+              <h3 class="bio-title">{{ bio.title }}</h3>
+              <p class="bio-text">{{ bio.text }}</p>
+            </div>
+          </div>
+        </section>
+
+        <section v-if="secondaryCharacterMatches.length" class="similar-characters-section" id="similar-section" v-reveal>
+          <div class="section-title-wrap">
+            <div class="section-index">+</div>
+            <h2 class="section-title">{{ t('result.otherMatchesTitle', undefined, '其他高匹配角色') }}</h2>
+          </div>
+
+          <div class="similar-characters-grid">
+            <RouterLink
+              v-for="match in secondaryCharacterMatches"
+              :key="match.character.id"
+              :to="{ path: '/result', query: { character: match.character.id } }"
+              class="similar-character-card"
+              @click.prevent="viewMatchedCharacter(match.character.id)"
+            >
+              <div class="similar-character-head">
+                <div>
+                  <p class="similar-character-rank">{{ t('result.otherMatchesLabel', undefined, '高匹配候选') }}</p>
+                  <h3>{{ getLocalizedCharacterName(match.character, locale) }}</h3>
+                  <p class="similar-character-series">{{ getLocalizedCharacterSeries(match.character, locale) }}</p>
+                </div>
+                <div class="similar-character-score">
+                  <strong>{{ match.score }}%</strong>
+                  <span>{{ t('result.match', undefined, '整体命中感') }}</span>
+                </div>
+              </div>
+
+              <p class="similar-character-code">{{ match.character.code }}</p>
+              <p class="similar-character-note">
+                {{ isHiddenCharacter(match.character) ? getHiddenCharacterNote(locale, match.character) : t('characters.' + match.character.id + '.note', undefined, match.character.note) }}
+              </p>
+            </RouterLink>
+          </div>
+        </section>
+
+        <section v-if="resultAdSlot" class="result-ad-section">
+          <AdsenseSlot :slot="resultAdSlot" :label="t('app.common.sponsored')" />
+        </section>
+      </main>
+
+      <aside class="result-sidebar">
+        <div class="sidebar-card profile-card">
+          <img v-if="characterImage" :src="characterImage" :alt="primaryCharacter ? getLocalizedCharacterName(primaryCharacter, locale) : ''" class="profile-avatar" />
+          <p class="small-title">{{ t('result.hitCharacter') }}</p>
+          <h3>{{ primaryCharacter ? getLocalizedCharacterName(primaryCharacter, locale, { revealHidden: true }) : t('archetypes.' + result.archetype.id + '.name', undefined, result.archetype.name) }}</h3>
+          <p v-if="primaryCharacter && isHiddenCharacter(primaryCharacter)" class="profile-hidden-flag">{{ getHiddenCharacterTitle(locale, primaryCharacter) }}</p>
+          <p class="profile-rarity">
+            <span class="rarity-pill rarity-pill--sidebar" :style="rarityTierStyle">{{ rarityTierLabel }}</span>
+          </p>
+          <p class="profile-probability">{{ raritySummaryLabel }}</p>
+          <p class="profile-probability">{{ rarityRankLabel }}</p>
+          <p class="profile-probability">{{ probabilityLabel }}</p>
+          
+          <div v-if="primaryCharacter && displayTags.length" class="sidebar-tags-wrap" style="margin-top: 16px;">
+            <span v-for="tag in displayTags" :key="tag"># {{ tag }}</span>
+          </div>
+        </div>
+
+        <div class="sidebar-card nav-card">
+          <p class="small-title">{{ t('result.toc') }}</p>
+          <a href="#traits-section" @click.prevent="scrollToSection('traits-section')">{{ tm<string[]>('result.tocItems')[0] }}</a>
+          <a href="#analysis-section" @click.prevent="scrollToSection('analysis-section')">{{ tm<string[]>('result.tocItems')[1] }}</a>
+          <a v-if="secondaryCharacterMatches.length" href="#similar-section" @click.prevent="scrollToSection('similar-section')">{{ t('result.otherMatchesTitle', undefined, '候选角色') }}</a>
+        </div>
+
+        <div class="sidebar-card project-card">
+          <p class="small-title">{{ t('result.ossTitle') }}</p>
+          <p style="margin: 8px 0 12px; font-size: 14px; line-height: 1.5; color: #5f6b75;">
+            {{ t('result.ossCopy') }}
+          </p>
+          <a href="https://github.com/tianxingleo/ACGTI" target="_blank" rel="noopener noreferrer" class="project-link" style="display: flex; align-items: center; justify-content: center; gap: 6px; background: #3ba17c; color: white; border-radius: 20px; padding: 6px 12px; font-weight: 600; text-decoration: none;">
+            <svg style="width: 14px; height: 14px;" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            {{ t('result.ossButton') }}
+          </a>
+          <p class="project-cta">
+            {{ t('result.ossHint') }}
+            <a href="https://github.com/tianxingleo/ACGTI/issues" target="_blank" rel="noopener noreferrer">{{ t('result.ossIssue') }}</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.result-page {
+  background: #f9f9f9;
+  color: #333e49;
+  min-height: 100vh;
+  overflow-x: hidden;
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: -32px;
+}
+
+.result-hero {
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  padding-top: 56px;
+}
+
+.result-hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 100px;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .result-hero-inner {
+    grid-template-columns: 1fr 1fr;
+    padding-top: 60px;
+    padding-bottom: 120px;
+    gap: 60px;
+  }
+
+  .hero-copy,
+  .hero-traits {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.hero-caption {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  opacity: 0.9;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  margin: 8px 0 0;
+  font-size: clamp(48px, 8vw, 76px);
+  line-height: 1.1;
+  font-weight: 900;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.hero-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-hidden-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.hero-badge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(45, 45, 45, 0.95), rgba(26, 26, 26, 0.95));
+  padding: 28px 40px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 229, 102, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.hero-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  animation: float 3s ease-in-out infinite;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-code {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffe566;
+  text-shadow: 0 2px 12px rgba(255, 229, 102, 0.4);
+}
+
+.hero-mbti-code {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero-funny-desc {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.hero-quote {
+  margin: 28px 0 0;
+  max-width: 640px;
+  font-size: clamp(20px, 3.5vw, 24px);
+  line-height: 1.65;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.5px;
+  color: #fff;
+  opacity: 0.96;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.hero-archetype-desc {
+  margin: 16px 0 0;
+  max-width: 640px;
+  font-size: clamp(14px, 2vw, 16px);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.15);
+  padding: 14px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-metrics {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-metric {
+  min-width: 148px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.hero-metric span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.88;
+}
+
+.hero-metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.rarity-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.hero-metric small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.86;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+
+.action-btn {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 700;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.action-btn.light {
+  background: #fff;
+  border-color: #fff;
+  color: #2f3a45;
+}
+
+.action-btn.ghost {
+  background: transparent;
+}
+
+.hero-traits {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #fff;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.hero-traits > * {
+  flex-shrink: 0;
+}
+
+.hero-traits > .hero-traits-list {
+  flex: 1;
+}
+
+.hero-traits-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+}
+
+.hero-traits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-trait-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-trait-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #666;
+}
+
+.hero-trait-bar {
+  position: relative;
+  height: 10px;
+  background: #e8e8e8;
+  border-radius: 5px;
+  overflow: visible;
+}
+
+.hero-trait-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.5s ease;
+}
+
+.hero-trait-percent {
+  position: absolute;
+  top: -22px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero-trait-strongest {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #eee;
+  font-size: 15px;
+  color: #555;
+  text-align: center;
+}
+
+.hero-trait-strongest strong {
+  margin-left: 8px;
+}
+
+.hero-analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.hero-analysis-grid .analysis-card {
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.hero-analysis-grid .analysis-card h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-analysis-grid .analysis-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.hero-analysis-grid .analysis-card.good {
+  background: rgba(46, 160, 67, 0.1);
+  border: 1px solid rgba(46, 160, 67, 0.25);
+  color: #2d7d46;
+}
+
+.hero-analysis-grid .analysis-card.bad {
+  background: rgba(248, 81, 73, 0.1);
+  border: 1px solid rgba(248, 81, 73, 0.25);
+  color: #c0392b;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+.poster-frame {
+  position: relative;
+  background: #fff;
+  padding: 16px 16px 40px;
+  border-radius: 12px;
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.15),
+    0 1px 3px rgba(0,0,0,0.05);
+  transform: rotate(2deg) translateY(-10px);
+  max-width: 380px;
+  width: 100%;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.poster-frame:hover {
+  transform: rotate(0deg) translateY(-15px) scale(1.02);
+  box-shadow: 
+    0 30px 60px rgba(0,0,0,0.2),
+    0 2px 4px rgba(0,0,0,0.05);
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f4f6f8;
+  border: 1px solid #edf0f2;
+}
+
+.hero-image-fallback {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #f4f6f8;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 80px;
+  color: #cdd4d9;
+}
+
+.hero-wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 64px;
+}
+
+.hero-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-wave path {
+  fill: #f9f9f9;
+}
+
+.result-body {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 26px 24px 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.intro-block {
+  font-size: 19px;
+  line-height: 1.75;
+  color: #5f6b75;
+  background: linear-gradient(180deg, #ffffff, #fbfdfb);
+  border: 1px solid #e8ecef;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.intro-block p {
+  margin: 0 0 16px;
+}
+
+.intro-block p:last-child {
+  margin-bottom: 0;
+}
+
+.persona-basis-notice {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #fffdf5;
+  border: 1px solid #f0e2b0;
+  border-radius: 10px;
+}
+
+.character-info-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.character-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.character-tag {
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+  color: #e8d5b0;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(232, 213, 176, 0.2);
+}
+
+.character-source {
+  margin: 0;
+  font-size: 14px;
+  color: #888;
+  font-style: italic;
+}
+
+.persona-basis-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fef3cd;
+  border: 1px solid #f0e2b0;
+  color: #8a6d1f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.persona-basis-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #7a6a3a;
+  font-weight: 500;
+}
+
+.biographies-section {
+  margin-bottom: 32px;
+}
+
+.biographies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.biography-item {
+  background: linear-gradient(180deg, #fafaf8, #f5f5f3);
+  border: 1px solid #e8e4dc;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.bio-title {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #3d3d3d;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #d0ccc4;
+}
+
+.bio-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #4a4a4a;
+  white-space: pre-wrap;
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.section-index {
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border: 2px solid #e4ae3a;
+  color: #e4ae3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  background: #fff;
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0;
+  font-weight: 800;
+}
+
+.traits-section,
+.analysis-grid,
+.tags-block {
+  scroll-margin-top: 88px;
+}
+
+.traits-card {
+  background: linear-gradient(180deg, #ffffff, #fbfdfb);
+  border: 1px solid #e8ecef;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.traits-list {
+  padding: 24px;
+}
+
+.trait-row {
+  margin-bottom: 30px;
+}
+
+.trait-row:last-child {
+  margin-bottom: 0;
+}
+
+.trait-percent {
+  position: relative;
+  width: max-content;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 7px;
+  white-space: nowrap;
+}
+
+.trait-percent--left {
+  transform: translateX(0);
+}
+
+.trait-percent--right {
+  transform: translateX(-100%);
+}
+
+.trait-track {
+  position: relative;
+  width: 100%;
+  border-radius: 999px;
+  height: 6px;
+}
+
+.trait-center-marker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.trait-handle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 3px solid;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.16);
+}
+
+.trait-labels {
+  margin-top: 9px;
+  display: flex;
+  justify-content: space-between;
+  color: #6c7780;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.traits-highlight {
+  border-top: 1px solid #edf0f2;
+  background: #f8f9fa;
+  padding: 24px;
+  text-align: center;
+  color: #5f6b75;
+}
+
+.traits-highlight h3 {
+  margin: 5px 0 14px;
+  font-size: 28px;
+}
+
+.highlight-name {
+  margin: 0;
+  color: #7c8791;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.highlight-icon-wrap {
+  width: 122px;
+  height: 122px;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  border: 1px solid #e6eaed;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  color: #a3adb6;
+}
+
+.analysis-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.analysis-card {
+  background: linear-gradient(180deg, #ffffff, #fbfdfb);
+  border: 1px solid #e8ecef;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.analysis-card h3 {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+}
+
+.analysis-card.good h3 {
+  color: #33a474;
+}
+
+.analysis-card.bad h3 {
+  color: #e26666;
+}
+
+.analysis-card p {
+  margin: 0;
+  line-height: 1.7;
+  color: #596671;
+}
+
+.similar-characters-section {
+  margin-top: 32px;
+}
+
+.similar-characters-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.similar-character-card {
+  background: linear-gradient(180deg, #ffffff, #fbfdfb);
+  border: 1px solid #e8ecef;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.similar-character-card:hover {
+  transform: translateY(-3px);
+  border-color: #cfe4db;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.similar-character-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.similar-character-rank {
+  margin: 0 0 6px;
+  color: #7b8690;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.similar-character-head h3 {
+  margin: 0;
+  font-size: 24px;
+  color: #2f3a45;
+}
+
+.similar-character-series {
+  margin: 8px 0 0;
+  color: #6f7a83;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.similar-character-score {
+  min-width: 92px;
+  text-align: right;
+}
+
+.similar-character-score strong {
+  display: block;
+  color: #33a474;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.similar-character-score span {
+  display: block;
+  margin-top: 6px;
+  color: #7b8690;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.similar-character-code {
+  margin: 14px 0 10px;
+  color: #e4ae3a;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.similar-character-note {
+  margin: 0;
+  color: #596671;
+  line-height: 1.75;
+}
+
+.sidebar-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sidebar-tags-wrap span {
+  border: 1px solid #e4e8eb;
+  background: #f7f8f9;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #596671;
+}
+
+.sidebar-similar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-similar-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #edf0f2;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.sidebar-similar-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-color: #cfe4db;
+  background: #fff;
+}
+
+.sidebar-similar-info h4 {
+  margin: 0;
+  font-size: 15px;
+  color: #2f3a45;
+  font-weight: 800;
+}
+
+.sidebar-similar-info p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #6f7a83;
+  font-weight: 600;
+}
+
+.sidebar-similar-score {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.sidebar-similar-score strong {
+  display: block;
+  color: #33a474;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sidebar-similar-score span {
+  display: block;
+  margin-top: 4px;
+  color: #7b8690;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.result-ad-section {
+  margin-top: 24px;
+}
+
+.public-service-card {
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  border: 1px solid #d9ece4;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f3fbf7 0%, #ffffff 100%);
+  box-shadow: 0 10px 22px rgba(59, 161, 124, 0.07);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.public-service-card-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.public-service-card-link:hover {
+  transform: translateY(-2px);
+  border-color: #b8ddd0;
+  box-shadow: 0 14px 28px rgba(59, 161, 124, 0.1);
+}
+
+.public-service-card-link:focus-visible {
+  outline: 3px solid rgba(66, 152, 180, 0.22);
+  outline-offset: 3px;
+}
+
+.public-service-icon-shell {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.public-service-icon-shell::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(66, 152, 180, 0.18) 0%, rgba(66, 152, 180, 0) 72%);
+}
+
+.public-service-icon-ring {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #eef7f9 100%);
+  border: 1px solid rgba(66, 152, 180, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 18px rgba(66, 152, 180, 0.12);
+}
+
+.public-service-emblem {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.public-service-content {
+  min-width: 0;
+}
+
+.public-service-label {
+  margin: 0 0 6px;
+  color: #33a474;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.public-service-copy {
+  margin: 0;
+  color: #2f3a45;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.public-service-meta {
+  margin: 8px 0 0;
+  color: #6f7a83;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.result-sidebar {
+  position: relative;
+}
+
+.sidebar-card {
+  background: linear-gradient(180deg, #ffffff, #fbfdfb);
+  border: 1px solid #e7eaed;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.small-title {
+  margin: 0;
+  color: #7b8690;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.profile-card h3 {
+  margin: 8px 0 2px;
+  font-size: 28px;
+}
+
+.profile-code {
+  margin: 0;
+  color: #e4ae3a;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.profile-hidden-flag {
+  margin: 8px 0 0;
+  color: #8f5a0a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.profile-rarity {
+  margin: 10px 0 0;
+}
+
+.rarity-pill--sidebar {
+  min-height: 34px;
+  font-size: 16px;
+}
+
+.profile-probability {
+  margin: 6px 0 0;
+  color: #5f6b75;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav-card {
+  display: grid;
+  gap: 2px;
+}
+
+.nav-card a {
+  color: #4c5863;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 8px 4px;
+  border-radius: 8px;
+}
+
+.nav-card a:hover {
+  background: #f4f7f9;
+  color: #2f3a45;
+}
+
+.project-card {
+  text-align: center;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: #33a474;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+.project-cta {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #7b8690;
+  font-weight: 600;
+}
+
+.project-cta a {
+  color: #3ba17c;
+  text-decoration: none;
+}
+
+.project-cta a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 960px) {
+  .result-hero-inner {
+    grid-template-columns: 58% 42%;
+    align-items: start;
+    padding-bottom: 120px;
+  }
+
+  .result-body {
+    grid-template-columns: minmax(0, 68%) minmax(280px, 32%);
+    align-items: start;
+    gap: 28px;
+    margin-top: -30px;
+  }
+
+  .result-sidebar {
+    position: sticky;
+    top: 94px;
+  }
+
+  .traits-card {
+    grid-template-columns: 65% 35%;
+  }
+
+  .traits-highlight {
+    border-top: 0;
+    border-left: 1px solid #edf0f2;
+  }
+
+  .analysis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .similar-characters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .result-hero {
+    padding-top: 34px;
+  }
+
+  .result-hero-inner,
+  .result-body {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .result-hero-inner {
+    padding-top: 22px;
+    padding-bottom: 72px;
+    gap: 16px;
+  }
+
+  .hero-caption {
+    font-size: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 10vw, 48px);
+  }
+
+  .hero-badge-wrap {
+    padding: 20px 24px;
+    gap: 8px;
+  }
+
+  .hero-avatar {
+    width: 90px;
+    height: 90px;
+  }
+
+  .hero-code {
+    font-size: clamp(20px, 6vw, 26px);
+  }
+
+  .hero-mbti-code {
+    font-size: 14px;
+  }
+
+  .hero-funny-desc {
+    font-size: 13px;
+  }
+
+  .hero-quote {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 14px;
+  }
+
+  .hero-archetype-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+
+  .hero-metrics {
+    gap: 8px;
+  }
+
+  .hero-metric {
+    flex: 1 1 140px;
+    min-width: 0;
+    padding: 10px 12px;
+  }
+
+  .hero-metric strong {
+    font-size: 21px;
+  }
+
+  .hero-visual {
+    margin-top: 24px;
+  }
+
+  .hero-image {
+    width: min(320px, 100%);
+    display: block;
+    margin: 0 auto;
+  }
+
+  .hero-image-fallback {
+    margin: 0 auto;
+  }
+
+  .hero-wave {
+    height: 50px;
+  }
+
+  .result-body {
+    padding-top: 16px;
+    padding-bottom: 24px;
+    gap: 16px;
+  }
+
+  .traits-section,
+  .analysis-grid,
+  .result-sidebar {
+    margin-left: 2px;
+    margin-right: 2px;
+  }
+
+  .intro-block {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .character-info-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .character-tag {
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+
+  .biography-item {
+    padding: 16px;
+  }
+
+  .bio-title {
+    font-size: 15px;
+  }
+
+  .bio-text {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .public-service-card {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .public-service-icon-ring {
+    width: 62px;
+    height: 62px;
+  }
+
+  .public-service-emblem {
+    width: 46px;
+    height: 46px;
+  }
+
+  .public-service-copy {
+    font-size: 14px;
+  }
+
+  .section-title-wrap {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .section-index {
+    width: 40px;
+    height: 40px;
+    font-size: 19px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  .traits-list,
+  .traits-highlight,
+  .analysis-card,
+  .similar-character-card,
+  .sidebar-card {
+    padding: 14px;
+  }
+
+  .trait-row {
+    margin-bottom: 22px;
+  }
+
+  .trait-percent {
+    font-size: 12px;
+  }
+
+  .trait-labels {
+    font-size: 12px;
+    gap: 10px;
+  }
+
+  .analysis-card h3 {
+    font-size: 18px;
+  }
+
+  .similar-character-head {
+    flex-direction: column;
+  }
+
+  .similar-character-score {
+    text-align: left;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .action-btn {
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .result-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .result-hero-inner,
+  .result-body {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(30px, 10vw, 40px);
+  }
+
+  .hero-caption {
+    font-size: 18px;
+  }
+
+  .hero-code {
+    font-size: 22px;
+  }
+
+  .hero-image {
+    width: min(270px, 100%);
+  }
+
+  .result-body {
+    gap: 14px;
+  }
+
+  .public-service-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+  }
+
+  .public-service-icon-shell {
+    align-self: flex-start;
+  }
+
+  .trait-labels {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .profile-card h3 {
+    font-size: 24px;
+  }
+
+  .profile-code {
+    font-size: 21px;
+  }
+
+  .sidebar-card,
+  .analysis-card,
+  .similar-character-card,
+  .traits-list,
+  .traits-highlight {
+    border-radius: 14px;
+  }
+}
+
+.export-image-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 999px;
+  padding: 16px 36px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+  max-width: 360px;
+}
+.export-image-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+.export-image-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+.export-feedback {
+  margin: 0;
+  font-size: 14px;
+  color: #3ba17c;
+  font-weight: 600;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.poster-capture-wrapper {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  width: max-content;
+  height: max-content;
+  pointer-events: none;
+  z-index: -9999;
+}
+</style>

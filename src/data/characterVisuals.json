@@ -1,0 +1,490 @@
+{
+  "placeholder": {
+    "image": "/images/characters/placeholder.png",
+    "accent": "#8b4513",
+    "backgroundImage": "/images/background/placeholder.png",
+    "backgroundShadow": true,
+    "backgroundPositionX": 0,
+    "backgroundPositionY": 50
+  },
+  "689457": {
+    "image": "/images/characters/689457.png",
+    "accent": "#8b4513"
+  },
+  "689496": {
+    "image": "/images/characters/689496.png",
+    "accent": "#8b4513"
+  },
+  "687682": {
+    "image": "/images/characters/687682.png",
+    "accent": "#8b4513"
+  },
+  "689405": {
+    "image": "/images/characters/689405.png",
+    "accent": "#8b4513"
+  },
+  "689419": {
+    "image": "/images/characters/689419.png",
+    "accent": "#8b4513"
+  },
+  "689420": {
+    "image": "/images/characters/689420.png",
+    "accent": "#8b4513"
+  },
+  "689522": {
+    "image": "/images/characters/689522.png",
+    "accent": "#8b4513"
+  },
+  "689530": {
+    "image": "/images/characters/689530.png",
+    "accent": "#8b4513"
+  },
+  "689541": {
+    "image": "/images/characters/689541.png",
+    "accent": "#8b4513"
+  },
+  "689547": {
+    "image": "/images/characters/689547.png",
+    "accent": "#8b4513"
+  },
+  "689554": {
+    "image": "/images/characters/689554.png",
+    "accent": "#8b4513"
+  },
+  "689555": {
+    "image": "/images/characters/689555.png",
+    "accent": "#8b4513"
+  },
+  "689636": {
+    "image": "/images/characters/689636.png",
+    "accent": "#8b4513"
+  },
+  "689638": {
+    "image": "/images/characters/689638.png",
+    "accent": "#8b4513"
+  },
+  "689652": {
+    "image": "/images/characters/689652.png",
+    "accent": "#8b4513"
+  },
+  "689808": {
+    "image": "/images/characters/689808.png",
+    "accent": "#8b4513"
+  },
+  "689811": {
+    "image": "/images/characters/689811.png",
+    "accent": "#8b4513"
+  },
+  "689821": {
+    "image": "/images/characters/689821.png",
+    "accent": "#8b4513"
+  },
+  "689833": {
+    "image": "/images/characters/689833.png",
+    "accent": "#8b4513"
+  },
+  "689837": {
+    "image": "/images/characters/689837.png",
+    "accent": "#8b4513"
+  },
+  "689840": {
+    "image": "/images/characters/689840.png",
+    "accent": "#8b4513"
+  },
+  "689841": {
+    "image": "/images/characters/689841.png",
+    "accent": "#8b4513"
+  },
+  "689847": {
+    "image": "/images/characters/689847.png",
+    "accent": "#8b4513"
+  },
+  "689849": {
+    "image": "/images/characters/689849.png",
+    "accent": "#8b4513"
+  },
+  "689852": {
+    "image": "/images/characters/689852.png",
+    "accent": "#8b4513"
+  },
+  "690053": {
+    "image": "/images/characters/690053.png",
+    "accent": "#8b4513"
+  },
+  "689978": {
+    "image": "/images/characters/689978.png",
+    "accent": "#8b4513"
+  },
+  "689952": {
+    "image": "/images/characters/689952.png",
+    "accent": "#8b4513"
+  },
+  "689967": {
+    "image": "/images/characters/689967.png",
+    "accent": "#8b4513"
+  },
+  "690082": {
+    "image": "/images/characters/690082.png",
+    "accent": "#8b4513"
+  },
+  "690086": {
+    "image": "/images/characters/690086.png",
+    "accent": "#8b4513"
+  },
+  "690088": {
+    "image": "/images/characters/690088.png",
+    "accent": "#8b4513"
+  },
+  "690093": {
+    "image": "/images/characters/690093.png",
+    "accent": "#8b4513"
+  },
+  "690104": {
+    "image": "/images/characters/690104.png",
+    "accent": "#8b4513"
+  },
+  "690106": {
+    "image": "/images/characters/690106.png",
+    "accent": "#8b4513"
+  },
+  "690124": {
+    "image": "/images/characters/690124.png",
+    "accent": "#8b4513"
+  },
+  "690132": {
+    "image": "/images/characters/690132.png",
+    "accent": "#8b4513"
+  },
+  "690220": {
+    "image": "/images/characters/690220.png",
+    "accent": "#8b4513"
+  },
+  "690224": {
+    "image": "/images/characters/690224.png",
+    "accent": "#8b4513"
+  },
+  "690231": {
+    "image": "/images/characters/690231.png",
+    "accent": "#8b4513"
+  },
+  "690241": {
+    "image": "/images/characters/690241.png",
+    "accent": "#8b4513"
+  },
+  "690243": {
+    "image": "/images/characters/690243.png",
+    "accent": "#8b4513"
+  },
+  "690279": {
+    "image": "/images/characters/690279.png",
+    "accent": "#8b4513"
+  },
+  "690286": {
+    "image": "/images/characters/690286.png",
+    "accent": "#8b4513"
+  },
+  "690289": {
+    "image": "/images/characters/690289.png",
+    "accent": "#8b4513"
+  },
+  "690290": {
+    "image": "/images/characters/690290.png",
+    "accent": "#8b4513"
+  },
+  "690295": {
+    "image": "/images/characters/690295.png",
+    "accent": "#8b4513"
+  },
+  "690297": {
+    "image": "/images/characters/690297.png",
+    "accent": "#8b4513"
+  },
+  "690300": {
+    "image": "/images/characters/690300.png",
+    "accent": "#8b4513"
+  },
+  "690359": {
+    "image": "/images/characters/690359.png",
+    "accent": "#8b4513"
+  },
+  "690391": {
+    "image": "/images/characters/690391.png",
+    "accent": "#8b4513"
+  },
+  "690410": {
+    "image": "/images/characters/690410.png",
+    "accent": "#8b4513"
+  },
+  "690417": {
+    "image": "/images/characters/690417.png",
+    "accent": "#8b4513"
+  },
+  "690426": {
+    "image": "/images/characters/690426.png",
+    "accent": "#8b4513"
+  },
+  "690427": {
+    "image": "/images/characters/690427.png",
+    "accent": "#8b4513"
+  },
+  "690432": {
+    "image": "/images/characters/690432.png",
+    "accent": "#8b4513"
+  },
+  "690433": {
+    "image": "/images/characters/690433.png",
+    "accent": "#8b4513"
+  },
+  "690436": {
+    "image": "/images/characters/690436.png",
+    "accent": "#8b4513"
+  },
+  "690438": {
+    "image": "/images/characters/690438.png",
+    "accent": "#8b4513"
+  },
+  "690441": {
+    "image": "/images/characters/690441.png",
+    "accent": "#8b4513"
+  },
+  "690442": {
+    "image": "/images/characters/690442.png",
+    "accent": "#8b4513"
+  },
+  "690448": {
+    "image": "/images/characters/690448.png",
+    "accent": "#8b4513"
+  },
+  "690450": {
+    "image": "/images/characters/690450.png",
+    "accent": "#8b4513"
+  },
+  "690453": {
+    "image": "/images/characters/690453.png",
+    "accent": "#8b4513"
+  },
+  "692991": {
+    "image": "/images/characters/692991.png",
+    "accent": "#8b4513"
+  },
+  "692928": {
+    "image": "/images/characters/692928.png",
+    "accent": "#8b4513"
+  },
+  "692939": {
+    "image": "/images/characters/692939.png",
+    "accent": "#8b4513"
+  },
+  "692937": {
+    "image": "/images/characters/692937.png",
+    "accent": "#8b4513"
+  },
+  "697657": {
+    "image": "/images/characters/697657.png",
+    "accent": "#8b4513"
+  },
+  "697615": {
+    "image": "/images/characters/697615.png",
+    "accent": "#8b4513"
+  },
+  "690457": {
+    "image": "/images/characters/690457.png",
+    "accent": "#8b4513"
+  },
+  "690461": {
+    "image": "/images/characters/690461.png",
+    "accent": "#8b4513"
+  },
+  "690463": {
+    "image": "/images/characters/690463.png",
+    "accent": "#8b4513"
+  },
+  "690466": {
+    "image": "/images/characters/690466.png",
+    "accent": "#8b4513"
+  },
+  "690470": {
+    "image": "/images/characters/690470.png",
+    "accent": "#8b4513"
+  },
+  "690551": {
+    "image": "/images/characters/690551.png",
+    "accent": "#8b4513"
+  },
+  "690554": {
+    "image": "/images/characters/690554.png",
+    "accent": "#8b4513"
+  },
+  "690557": {
+    "image": "/images/characters/690557.png",
+    "accent": "#8b4513"
+  },
+  "690561": {
+    "image": "/images/characters/690561.png",
+    "accent": "#8b4513"
+  },
+  "690563": {
+    "image": "/images/characters/690563.png",
+    "accent": "#8b4513"
+  },
+  "690572": {
+    "image": "/images/characters/690572.png",
+    "accent": "#8b4513"
+  },
+  "690573": {
+    "image": "/images/characters/690573.png",
+    "accent": "#8b4513"
+  },
+  "690575": {
+    "image": "/images/characters/690575.png",
+    "accent": "#8b4513"
+  },
+  "690578": {
+    "image": "/images/characters/690578.png",
+    "accent": "#8b4513"
+  },
+  "690579": {
+    "image": "/images/characters/690579.png",
+    "accent": "#8b4513"
+  },
+  "690589": {
+    "image": "/images/characters/690589.png",
+    "accent": "#8b4513"
+  },
+  "690628": {
+    "image": "/images/characters/690628.png",
+    "accent": "#8b4513"
+  },
+  "690634": {
+    "image": "/images/characters/690634.png",
+    "accent": "#8b4513"
+  },
+  "690637": {
+    "image": "/images/characters/690637.png",
+    "accent": "#8b4513"
+  },
+  "690638": {
+    "image": "/images/characters/690638.png",
+    "accent": "#8b4513"
+  },
+  "690640": {
+    "image": "/images/characters/690640.png",
+    "accent": "#8b4513"
+  },
+  "690642": {
+    "image": "/images/characters/690642.png",
+    "accent": "#8b4513"
+  },
+  "690646": {
+    "image": "/images/characters/690646.png",
+    "accent": "#8b4513"
+  },
+  "690654": {
+    "image": "/images/characters/690654.png",
+    "accent": "#8b4513"
+  },
+  "690658": {
+    "image": "/images/characters/690658.png",
+    "accent": "#8b4513"
+  },
+  "690662": {
+    "image": "/images/characters/690662.png",
+    "accent": "#8b4513"
+  },
+  "690667": {
+    "image": "/images/characters/690667.png",
+    "accent": "#8b4513"
+  },
+  "690675": {
+    "image": "/images/characters/690675.png",
+    "accent": "#8b4513"
+  },
+  "690771": {
+    "image": "/images/characters/690771.png",
+    "accent": "#8b4513"
+  },
+  "690772": {
+    "image": "/images/characters/690772.png",
+    "accent": "#8b4513"
+  },
+  "690782": {
+    "image": "/images/characters/690782.png",
+    "accent": "#8b4513"
+  },
+  "690785": {
+    "image": "/images/characters/690785.png",
+    "accent": "#8b4513"
+  },
+  "690786": {
+    "image": "/images/characters/690786.png",
+    "accent": "#8b4513"
+  },
+  "690788": {
+    "image": "/images/characters/690788.png",
+    "accent": "#8b4513"
+  },
+  "690790": {
+    "image": "/images/characters/690790.png",
+    "accent": "#8b4513"
+  },
+  "690793": {
+    "image": "/images/characters/690793.png",
+    "accent": "#8b4513"
+  },
+  "690794": {
+    "image": "/images/characters/690794.png",
+    "accent": "#8b4513"
+  },
+  "690678": {
+    "image": "/images/characters/690678.png",
+    "accent": "#8b4513"
+  },
+  "690681": {
+    "image": "/images/characters/690681.png",
+    "accent": "#8b4513"
+  },
+  "692045": {
+    "image": "/images/characters/692045.png",
+    "accent": "#8b4513"
+  },
+  "693183": {
+    "image": "/images/characters/693183.png",
+    "accent": "#8b4513"
+  },
+  "693186": {
+    "image": "/images/characters/693186.png",
+    "accent": "#8b4513"
+  },
+  "693189": {
+    "image": "/images/characters/693189.png",
+    "accent": "#8b4513"
+  },
+  "693190": {
+    "image": "/images/characters/693190.png",
+    "accent": "#8b4513"
+  },
+  "693191": {
+    "image": "/images/characters/693191.png",
+    "accent": "#8b4513"
+  },
+  "693194": {
+    "image": "/images/characters/693194.png",
+    "accent": "#8b4513"
+  },
+  "693196": {
+    "image": "/images/characters/693196.png",
+    "accent": "#8b4513"
+  },
+  "699274": {
+    "image": "/images/characters/699274.png",
+    "accent": "#8b4513"
+  },
+  "699275": {
+    "image": "/images/characters/699275.png",
+    "accent": "#8b4513"
+  },
+  "699276": {
+    "image": "/images/characters/699276.png",
+    "accent": "#8b4513"
+  }
+}

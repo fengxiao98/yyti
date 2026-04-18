@@ -1,0 +1,72 @@
+{
+  "INTJ": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/2026041811084673890e1890f74c23_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=Qi0Tht%2FIYjXiZXQlonfkdTDBtN4%3D&Expires=1777086534",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/INTJ.png",
+    "success": true
+  },
+  "ISTJ": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/20260418110856e28c118c0e1440f2_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=Twqmt5EojSzrNz7M6mEwPF7nHOU%3D&Expires=1777086545",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/ISTJ.png",
+    "success": true
+  },
+  "INTP": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/202604181109075f8adce6e3ab4430_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=6AJY9steEStLUltiOxg0xFJ4yKw%3D&Expires=1777086556",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/INTP.png",
+    "success": true
+  },
+  "ISTP": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/20260418110918819c112d30204d70_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=vvb1KGt2oiSlEyZc%2F3ufDnHStF4%3D&Expires=1777086566",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/ISTP.png",
+    "success": true
+  },
+  "INFP": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/20260418110928ec720b007d734d7d_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=vgeLgMWPxEfhS%2BplqTaCXTIy5mU%3D&Expires=1777086577",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/INFP.png",
+    "success": true
+  },
+  "ISFJ": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/20260418110939ee69892b87ef4f32_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=vtw%2BxrgYkP%2F5WB2HNNvrGhw7GK4%3D&Expires=1777086588",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/ISFJ.png",
+    "success": true
+  },
+  "ENFP": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/2026041811095036a2b9ffb16e45e5_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=irvGxG1QeobFd9UsMxjT8N8kH7g%3D&Expires=1777086601",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/ENFP.png",
+    "success": true
+  },
+  "ESFJ": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/20260418111004c040706f135d48fd_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=K%2BOC8HUzMuUkxme6gjVrifdcVBY%3D&Expires=1777086616",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/ESFJ.png",
+    "success": true
+  },
+  "INFJ": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/2026041811101836266bd5aefd449d_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=aATDVYaUU4bHyYLCDrmNzpjDXdI%3D&Expires=1777086629",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/INFJ.png",
+    "success": true
+  },
+  "ISFP": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/20260418111031658dab9e7ce844b4_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=8Ck7bl85b2WX7c3xsRG0CGAsdu0%3D&Expires=1777086639",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/ISFP.png",
+    "success": true
+  },
+  "ESTJ": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/20260418111041080508fca723446e_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=BLzEhR73HaXvLjoqIdUwIMmt%2BTM%3D&Expires=1777086653",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/ESTJ.png",
+    "success": true
+  },
+  "ENTJ": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/202604181110557ebb11464d6e4e39_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=Gysv7gY3lj45Js35tvnfUViHnGE%3D&Expires=1777086663",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/ENTJ.png",
+    "success": true
+  },
+  "ESTP": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/20260418111105b32d05d9711e4777_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=sN8%2Ftigg1dh0i4Hyu7QeGpC9dDo%3D&Expires=1777086675",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/ESTP.png",
+    "success": true
+  },
+  "ENTP": {
+    "url": "https://maas-watermark-prod-new.cn-wlcb.ufileos.com/20260418111118e741bfc0a38b4c1d_watermark.png?UCloudPublicKey=TOKEN_6df395df-5d8c-4f69-90f8-a4fe46088958&Signature=PInyJacBq7UEpPDeK4EB4gYBQI0%3D&Expires=1777086686",
+    "local": "/home/fengxiao/project/yysls-mbti/scripts/../public/funny-avatars/ENTP.png",
+    "success": true
+  }
+}
